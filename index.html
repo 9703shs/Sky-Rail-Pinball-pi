@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#04030c">
 <link rel="icon" href="data:,">
-<title>스카이 레일 핀볼 Pi · v0.5.1</title>
+<title>스카이 레일 핀볼 Pi · v1.0.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;overflow:hidden}
@@ -308,6 +308,38 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
 .series-now,.series-here{flex:0 0 auto;font-size:10px;font-weight:700;color:#04060f;border-radius:999px;padding:3px 7px;background:linear-gradient(92deg,#3fd8ff,#7a7dff)}
 .series-go{flex:0 0 auto;color:#8fe9ff;font-size:14px}
 .series-row.current{border-color:rgba(94,231,255,.5);background:rgba(94,231,255,.08)}
+
+/* ===== v1.0.0: 시작 화면 상단 로그인 캡슐 + 균일 간격 · 관리자 통계 버튼/팝업 · 결과 대형 점수 ===== */
+.start-top{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:nowrap}
+.pi-chip{display:inline-flex;align-items:center;flex:0 0 auto;height:32px;border-radius:999px;background:rgba(10,16,38,.52);border:1px solid rgba(120,200,255,.3);box-shadow:0 2px 12px rgba(0,0,0,.4);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);overflow:hidden;white-space:nowrap}
+.pi-chip.logged{background:#FFF8E4;border:1.5px solid #C48A48;box-shadow:0 1px 0 rgba(150,105,35,.22),inset 0 1px 0 #fff}
+.pi-chip #piLoginBtn{height:100%;padding:0 11px;border:none;border-radius:0;background:transparent;box-shadow:none;color:#dff0ff;font-family:inherit;font-weight:700;font-size:11.5px;line-height:1;white-space:nowrap;cursor:pointer}
+.pi-chip.logged #piLoginBtn{color:#5A3C12;font-size:11px;padding:0 6px 0 9px}
+.pi-quick-logout{display:inline-flex;align-items:center;height:100%;padding:0 9px 0 7px;border:none;border-left:1px solid #C48A48;border-radius:0;background:transparent;color:#B93A2C;font-family:inherit;font-weight:800;font-size:11px;line-height:1;white-space:nowrap;cursor:pointer}
+.pi-quick-logout.hidden{display:none!important}
+.pi-quick-logout:active{opacity:.7}
+.start-coin{display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:13px;font-family:inherit;font-size:22px;font-weight:800;line-height:1;color:#5a3300;background:radial-gradient(circle at 32% 26%,#fff7cf 0%,#ffd96a 38%,#ffb42a 72%,#d97e00 100%);border:1.5px solid #ffd56b;box-shadow:0 2px 12px rgba(0,0,0,.4),0 0 16px rgba(255,190,70,.42),inset 0 1px 0 rgba(255,255,255,.75);text-shadow:0 1px 0 rgba(255,255,255,.55);flex:0 0 auto}
+.start-coin:active{filter:brightness(1.12)}
+.admin-stats-btn{width:100%;min-height:42px;margin:8px 0 4px;padding:0 10px;border-radius:999px;border:1.5px solid rgba(255,209,102,.6);background:rgba(255,209,102,.08);color:#ffe08a;font-family:inherit;font-size:13px;font-weight:700}
+.admin-stats-btn.hidden{display:none!important}
+.admin-stats-btn:active{background:rgba(255,209,102,.18)}
+.set-row.account-row.hidden{display:none!important}
+.logout-btn{padding:6px 13px;border-radius:999px;border:1.5px solid rgba(255,140,120,.65);background:rgba(255,90,70,.10);color:#ffb3a6;font-family:inherit;font-weight:700;font-size:12px;line-height:1}
+.stats-card .stats-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px}
+.stats-card .stats-head h2{font-size:18px;margin:0;letter-spacing:.6px}
+.stats-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.5);color:#ffe08a;white-space:nowrap}
+.stats-card .stats-box{margin-top:0;border:none;background:none;padding:0}
+.msg-score-label{font-size:10.5px;letter-spacing:2px;color:#9fb6d4;margin-top:2px}
+.msg-score-big{font-size:clamp(46px,13vw,54px);font-weight:800;line-height:1.04;letter-spacing:1px;margin:1px 0 0;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff7d6 0%,#ffd166 52%,#ff9a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,190,80,.55))}
+.msg-bestline{font-size:11.5px;color:#b7c9e2;margin:1px 0 3px}
+.msg-btns .endgame{border-color:rgba(160,190,230,.36);color:#cfe0f5;background:rgba(120,200,255,.05)}
+/* v1.0.0: 안드로이드 하단 내비게이션 바 겹침 방지 — 모든 팝업·시작 화면 하단 안전 여백 env(safe-area-inset-bottom) + 최소 28px · 설정·도움말 한 화면 수납 */
+.overlay{padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.card{max-height:calc(100dvh - 46px - env(safe-area-inset-bottom,0px))}
+.start-overlay{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.fb-panel{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+#settingsOverlay .card,#helpOverlay .card{padding-top:14px;padding-bottom:12px}
+@media (max-width:400px){.start-top .start-icon{width:38px;height:38px;font-size:16px}.start-top .start-badge{width:40px;height:40px}.start-top .start-coin{width:38px;height:38px;font-size:19px}.pi-chip{height:30px}.pi-chip #piLoginBtn{font-size:10.5px;padding:0 9px}.pi-chip.logged #piLoginBtn,.pi-quick-logout{font-size:10px}}
 </style>
 </head>
 <body class="start-mode">
@@ -315,12 +347,12 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
   <header>
     <div class="brand">
       <h1 data-i18n="app.title">스카이 레일 핀볼 Pi</h1>
-      <span class="ver">v0.5.1</span>
+      <span class="ver">v1.0.0</span>
     </div>
     <div class="hud">
       <div class="box"><small data-i18n="hud.score">점수</small><span id="score">0</span></div>
       <div class="box"><small data-i18n="hud.level">단계</small><span id="level">1</span></div>
-      <div class="box"><small data-i18n="hud.balls">공</small><span id="balls">7</span></div>
+      <div class="box"><small data-i18n="hud.balls">공</small><span id="balls">5</span></div>
     </div>
   </header>
   <nav class="topbar">
@@ -341,6 +373,7 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
         <button id="btnVipRevive" class="vip" type="button">👑</button>
         <button id="btnTicketRevive" class="ticket" type="button">🎁</button>
         <button id="btnAgain" class="primary" type="button">다시 하기</button>
+        <button id="btnEndGame" class="endgame" type="button" data-i18n="msg.endGame">게임 종료</button>
       </div>
     </div>
   </div>
@@ -354,9 +387,6 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
     <button id="btnNudge" type="button">흔들기<small id="nudgeDots">●●●</small></button>
     <button id="btnPersp" type="button" aria-haspopup="dialog" aria-controls="anglePop" aria-expanded="false" aria-label="놀이면 기울기 35도 · 누르면 각도 슬라이더 열기">각도 35°</button>
     <button id="btnSound" type="button">소리 켬</button>
-    <button id="btnLaunch" type="button">발사<i id="powerBar"></i></button>
-    <button id="btnL" type="button" aria-label="왼쪽 플리퍼">‹</button>
-    <button id="btnR" type="button" aria-label="오른쪽 플리퍼">›</button>
   </div>
   <footer class="foot">
     <button id="fbEntryBtn" class="fb-entry-btn" type="button" data-i18n="fb.entryBtn" aria-haspopup="dialog" aria-controls="feedbackOverlay" aria-label="마음 전하기 — 전하는 말 한마디 남기기">💌 마음 전하기</button>
@@ -386,18 +416,22 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
 <div id="startOverlay" class="start-overlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
   <div class="start-inner">
     <div class="start-top">
+      <!-- v1.0.0: 맨 왼쪽 [970*** | 로그아웃] 한 알 캡슐(π 문자 없음) · 비로그인 [게스트] · Pi SDK 환경 [로그인] · 경기 중 숨김 -->
+      <span id="piChip" class="pi-chip">
+        <button type="button" id="piLoginBtn" aria-label="Pi 계정으로 로그인">게스트</button>
+        <button type="button" id="piLogoutQuickBtn" class="pi-quick-logout hidden" data-i18n="pi.topLogout">로그아웃</button>
+      </span>
       <button type="button" id="startCalBtn" class="start-badge" aria-haspopup="dialog" aria-controls="checkinOverlay" aria-label="-SEP 26 출석 달력" data-i18n-aria="start.calAria">
         <span class="start-badge-top" aria-hidden="true">-SEP</span><span class="start-badge-day" aria-hidden="true">26</span>
       </button>
-      <div class="start-icons">
-        <button type="button" id="startRecordBtn" class="start-icon" aria-haspopup="dialog" aria-controls="recordOverlay" aria-label="🏆 최고 기록 · 통계" data-i18n-aria="start.recordAria">🏆</button>
-        <button type="button" id="startHelpBtn" class="start-icon" aria-haspopup="dialog" aria-controls="helpOverlay" aria-label="? 도움말" data-i18n-aria="start.helpAria">?</button>
-        <button type="button" id="startSettingsBtn" class="start-icon" aria-haspopup="dialog" aria-controls="settingsOverlay" aria-label="⚙️ 설정" data-i18n-aria="start.settingsAria">⚙️</button>
-        <button type="button" id="startLangBtn" class="start-icon" aria-label="🌐 언어 선택" data-i18n-aria="start.langAria">🌐</button>
-      </div>
+      <button type="button" id="startCoinBtn" class="start-coin" aria-haspopup="dialog" aria-controls="passOverlay" aria-label="VIP 패스 · 광고 없는 패스" data-i18n-aria="start.coinAria">π</button>
+      <button type="button" id="startRecordBtn" class="start-icon" aria-haspopup="dialog" aria-controls="recordOverlay" aria-label="🏆 최고 기록 · 통계" data-i18n-aria="start.recordAria">🏆</button>
+      <button type="button" id="startHelpBtn" class="start-icon" aria-haspopup="dialog" aria-controls="helpOverlay" aria-label="? 도움말" data-i18n-aria="start.helpAria">?</button>
+      <button type="button" id="startSettingsBtn" class="start-icon" aria-haspopup="dialog" aria-controls="settingsOverlay" aria-label="⚙️ 설정" data-i18n-aria="start.settingsAria">⚙️</button>
+      <button type="button" id="startLangBtn" class="start-icon" aria-label="🌐 언어 선택" data-i18n-aria="start.langAria">🌐</button>
     </div>
     <div class="start-center">
-      <div class="start-kicker" data-i18n="start.kicker">우주 핀볼 · v0.5.1</div>
+      <div class="start-kicker" data-i18n="start.kicker">우주 핀볼 · v1.0.0</div>
       <h1 id="startTitle" class="start-title" data-i18n="start.title">스카이 레일 핀볼 Pi</h1>
       <div class="start-motto" data-i18n="start.motto">당신의 따뜻한 말 한마디가 행복의 시작입니다.</div>
     </div>
@@ -437,7 +471,7 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
 <div id="helpOverlay" class="overlay hidden">
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <h2 id="helpTitle" data-i18n="help.title">❓ 도움말</h2>
-    <p class="sub" data-i18n="help.sub">스카이 레일 핀볼 Pi · v0.5.1</p>
+    <p class="sub" data-i18n="help.sub">스카이 레일 핀볼 Pi · v1.0.0</p>
     <ul class="help-list">
       <li data-i18n-html="help.l1"><b>🎯 발사</b> — 공이 준비되면 오른쪽을 아래로 당겼다 놓으세요. 길게 당길수록 세게 날아가요.</li>
       <li data-i18n-html="help.l2"><b>🕹️ 플리퍼</b> — 화면 왼쪽·오른쪽 아무 곳이나 누르면 쳐요. (키보드 ← → · A D · Z /, 발사: Space)</li>
@@ -555,6 +589,7 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
 <div id="settingsOverlay" class="overlay hidden">
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <h2 id="settingsTitle" data-i18n="settings.title">⚙️ 설정</h2>
+    <div class="set-row account-row hidden" id="accountRow"><span id="accountName">π 계정</span><button type="button" id="logoutBtn" class="logout-btn" data-i18n="pi.logout">로그아웃</button></div>
     <div class="set-row"><span data-i18n="settings.lang">🌐 언어</span>
       <div class="seg" role="group" aria-label="언어 선택" data-i18n-aria="settings.langAria">
         <button type="button" id="langKo" data-lang="ko">한국어</button>
@@ -570,28 +605,8 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
     </div>
     <p class="note persp-desc" id="perspDesc"></p>
     <p class="note" data-i18n="settings.note">소리는 이 기기에 저장돼요 · 앱이 백그라운드로 가면 배경음악이 자동으로 멈춰요</p>
-    <div class="stats-box" id="statsBox">
-      <div class="stats-head">📊 <span data-i18n="stats.head">관리자 통계 · 미리보기</span></div>
-      <div class="stats-note" data-i18n="stats.note">미리보기 · 이 기기 기록만 (전 세계 합산은 2027-01-07 서버 연동 후)</div>
-      <div class="stats-idline"><span data-i18n="stats.device">익명 기기 ID</span> <b id="statsDeviceId">u_--------</b></div>
-      <div class="stats-tablewrap">
-        <table class="stats-tbl" id="statsTbl">
-          <thead><tr>
-            <th data-i18n="stats.colBucket">구분</th>
-            <th data-i18n="stats.colVisits">방문</th>
-            <th data-i18n="stats.colGames">판 수</th>
-            <th data-i18n="stats.colTime">사용 시간</th>
-            <th data-i18n="stats.colRewarded">보상형 광고</th>
-            <th data-i18n="stats.colInterstitial">자동 광고</th>
-            <th data-i18n="stats.colAdsTotal">합계 광고</th>
-          </tr></thead>
-          <tbody id="statsBody"></tbody>
-        </table>
-      </div>
-      <div class="stats-best" id="statsBest"></div>
-      <button type="button" id="statsCsvBtn" class="ghost-btn stats-csv-btn" data-i18n="stats.csvBtn">⬇ 엑셀(CSV) 내보내기</button>
-      <p class="stats-sync" data-i18n="stats.syncNote">서버 합산: 2027-01-07 연동 예정 (지금은 이 기기 기록만)</p>
-    </div>
+    <!-- v1.0.0: 관리자(대소문자 무시) 로그인 시에만 노출 · 통계 팝업과 CSV 버튼은 팝업 안에만 있다 -->
+    <button type="button" id="adminStatsBtn" class="admin-stats-btn hidden" data-i18n="stats.open" aria-haspopup="dialog" aria-controls="adminStatsOverlay">📊 관리자 통계 보기</button>
     <div class="set-row"><span data-i18n="legal.legalRow">📄 약관·개인정보</span>
       <div class="seg seg-legal" role="group" aria-label="약관·개인정보" data-i18n-aria="legal.rowAria">
         <button type="button" id="setPrivacyBtn" data-i18n="legal.privacy">개인정보처리방침</button>
@@ -599,6 +614,35 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
       </div>
     </div>
     <button type="button" id="settingsCloseBtn" class="ghost-btn" data-i18n="common.close">닫기</button>
+  </div>
+</div>
+
+<!-- 📊 관리자 통계 (미리보기) — 관리자 로그인 시에만 ⚙️ 설정의 '📊 관리자 통계 보기' 버튼으로 열림 · 엑셀(CSV) 버튼은 이 팝업 안에만 있음 -->
+<div id="adminStatsOverlay" class="overlay hidden">
+  <div class="card stats-card" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="stats-head">
+      <h2 id="statsTitle" data-i18n="stats.title">📊 관리자 통계</h2>
+      <span class="stats-badge" data-i18n="stats.badge">미리보기</span>
+    </div>
+    <div class="stats-note" data-i18n="stats.note">이 기기 기록만 · 서버 연동 전 미리보기</div>
+    <div class="stats-idline"><span data-i18n="stats.device">익명 기기 ID</span> <b id="statsDeviceId">u_--------</b></div>
+    <div class="stats-tablewrap">
+      <table class="stats-tbl" id="statsTbl">
+        <thead><tr>
+          <th data-i18n="stats.colPeriod">기간</th>
+          <th data-i18n="stats.colGames">판 수</th>
+          <th data-i18n="stats.colTime">총 사용 시간</th>
+          <th data-i18n="stats.colRewarded">보상형 광고</th>
+          <th data-i18n="stats.colInterstitial">자동(전면) 광고</th>
+          <th data-i18n="stats.colAdsTotal">광고 합계</th>
+          <th data-i18n="stats.colBest">최고 점수</th>
+        </tr></thead>
+        <tbody id="statsBody"></tbody>
+      </table>
+    </div>
+    <div class="stats-best" id="statsBest"></div>
+    <button type="button" id="statsCsvBtn" class="ghost-btn stats-csv-btn" data-i18n="stats.csvBtn">⬇ 엑셀(CSV) 내보내기</button>
+    <button type="button" id="statsCloseBtn" class="ghost-btn" data-i18n="common.close">닫기</button>
   </div>
 </div>
 
@@ -629,7 +673,7 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
     <p class="fb-proverb" data-i18n="fb.proverb3">말 한마디에 천 냥 빚도 갚는다.</p>
     <p class="fb-privacy" data-i18n="fb.privacy">기기 내 임시 저장 (외부 전송 없음)</p>
     <button type="button" id="fbSendBtn" class="fb-pill fb-pill-coral" data-i18n="fb.send" disabled>따뜻하게 보내기</button>
-    <button type="button" class="fb-support-btn" data-i18n="fb.appsBtn">⭐ Pi Apps에서 응원하기</button>
+    <button type="button" class="fb-support-btn" data-i18n="fb.appsBtn">Pi Apps에서 응원하기</button>
     <p class="fb-apps-soon" hidden></p>
   </section>
   <section id="fbStep3" class="fb-panel hidden" role="dialog" aria-modal="true" aria-labelledby="fbTitle3">
@@ -640,7 +684,7 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
     <p class="fb-greet" data-i18n="fb.s4Greet">오늘도 행복한 하루 되세요</p>
     <button type="button" id="fbDoneBtn" class="fb-pill fb-pill-green" data-i18n="fb.backToGame">게임으로 돌아가기</button>
     <p class="fb-saved"><span data-i18n="fb.savedNote">이 기기에 안전하게 저장했어요 · 이메일 전송은 준비 중이에요</span> <button type="button" id="fbCopyBtn" class="fb-copy-btn" data-i18n="fb.copy">복사</button><span id="fbExport" class="fb-export hidden" aria-live="polite"></span></p>
-    <button type="button" class="fb-support-btn" data-i18n="fb.appsBtn">⭐ Pi Apps에서 응원하기</button>
+    <button type="button" class="fb-support-btn" data-i18n="fb.appsBtn">Pi Apps에서 응원하기</button>
     <p class="fb-apps-soon" hidden></p>
   </section>
 </div>
@@ -713,7 +757,7 @@ function perspSet(deg,save){
 }
 
 /* ===== 게임 상태 ===== */
-var MAX_BALLS=7; /* v0.5.1: 시작 공 5 → 7개 */
+var MAX_BALLS=5; /* v1.0.0: 시작 공 7 → 5개 (MAX_BALLS = 5) */
 var score=0,best=0,ballsLeft=MAX_BALLS,level=1,multi=1,state='ready'; /* ready|play|ramp|drain|over */
 try{best=+localStorage.getItem('pinball3d-best')||0;}catch(e){}
 var ball={x:383,y:618,vx:0,vy:0,r:9,z:0,spin:0};
@@ -823,7 +867,9 @@ var walls=[
   seg(326,486,326,548,.4),                     /* 오른쪽 바깥 통로 칸막이 */
   seg(74,486,52,462,.4),seg(326,486,348,462,.4),
   seg(36,282,88,326,.45),                      /* 왼쪽 벽 공을 가운데로 보내는 빗면 */
-  seg(364,282,312,326,.45)
+  seg(364,282,312,326,.45),
+  seg(36,622,133,622,.45),                     /* v1.0.0: 왼쪽 바깥 벽 ↔ 이동한 플리퍼 피벗(133) 가이드 레일 — 공이 피벗 옆으로 새거나 끼지 않게 */
+  seg(267,622,365,622,.45)                     /* v1.0.0: 이동한 오른쪽 피벗(267) ↔ 발사 통로 칸막이(364) 가이드 레일 */
 ];
 var slings=[ /* 슬링샷 삼각형 빗면 : 맞으면 튕겨 나감 */
   seg(96,470,142,516,.2,272),seg(142,516,96,528,.2,0),seg(96,528,96,470,.2,0),
@@ -842,11 +888,13 @@ var mover={x:200,y:368,r:19,vx:0,flash:0};    /* 좌우로 움직이는 장애�
 var spinner={x:200,y:282,r:36,ang:0,vel:1.76,flash:0}; /* 도는 십자 장애물 (v0.5.1 fix: 34→36 더 크게) */
 var laneSensors=[{x:112,y:78},{x:200,y:64},{x:288,y:78}];
 var posts=[{x:156,y:92,r:7},{x:244,y:92,r:7},{x:200,y:430,r:8},{x:54,y:244,r:9},{x:346,y:244,r:9}];
-/* v0.5.1 fix: 플리퍼를 살짝 길게(len 64→66)·조금 더 안쪽으로(rest 0.52→0.475)
-   → 가운데 빠짐 구멍이 37px → 30.6px (약 17% 좁아짐) · 공이 덜 억울하게 빠진다 */
+/* v1.0.0: 플리퍼 비율 1.7배 수학 고정 — 구슬 지름 18px(r=9)의 1.7배 = 30.6px
+   len 58 · 피벗 안쪽 이동 126→133 / 274→267 · rest 0.475
+   좌 끝 = 133 + 58·cos(0.475) = 184.58 · 우 끝 = 267 − 51.58 = 215.42 → 끝 간격 30.84px (1.713×, 목표 30.6px 대비 +0.8%)
+   (cos(0.475)=0.889293 → 58×0.889293=51.579) */
 var flippers=[
-  {px:126,py:610,len:66,rest:0.475,active:-0.62,ang:0.475,omega:0,pressed:false,side:-1},
-  {px:274,py:610,len:66,rest:Math.PI-0.475,active:Math.PI+0.62,ang:Math.PI-0.475,omega:0,pressed:false,side:1}
+  {px:133,py:610,len:58,rest:0.475,active:-0.62,ang:0.475,omega:0,pressed:false,side:-1,snap:0,lastHitT:-9},
+  {px:267,py:610,len:58,rest:Math.PI-0.475,active:Math.PI+0.62,ang:Math.PI-0.475,omega:0,pressed:false,side:1,snap:0,lastHitT:-9}
 ];
 
 /* ===== 경사로 : 공이 높이 올랐다가 떨어지는 고가 트랙 ===== */
@@ -924,6 +972,18 @@ function collideCircle(c,rest,kick,surfVx,surfVy){
   return true;
 }
 function flipperTip(f){return{x:f.px+Math.cos(f.ang)*f.len,y:f.py+Math.sin(f.ang)*f.len};}
+/* v1.0.0: 플리퍼 타격 순간 — 금빛·청백 스파크 18개 + 파동 고리(3D) + 짧은 진동 + 즉발 타격음 */
+var flipperHits=0,lastFlipperHit=null;
+function onFlipperHit(f,cx,cy){
+  if(time-(f.lastHitT||-9)<0.12)return;
+  f.lastHitT=time;flipperHits++;
+  lastFlipperHit={x:cx,y:cy,t:time,side:f.side,ang:f.ang,vx:ball.vx,vy:ball.vy};
+  burst(cx,cy,'#ffd166',10);burst(cx,cy,'#9beaff',8); /* 18개: 금빛 10 + 청백 8 */
+  shake=Math.max(shake,5);
+  try{if(navigator.vibrate)navigator.vibrate(14);}catch(e){}
+  beep(1320,.032,'square',.075);setTimeout(function(){beep(620,.055,'triangle',.065);},18);
+  if(typeof onFlipperSpark==='function')onFlipperSpark(cx,cy,f);
+}
 function collideFlipper(f){
   var tip=flipperTip(f);
   var dx=tip.x-f.px,dy=tip.y-f.py,len2=dx*dx+dy*dy;
@@ -940,12 +1000,13 @@ function collideFlipper(f){
   if(vn<0){
     ball.vx=svx+rvx-1.35*vn*nx;
     ball.vy=svy+rvy-1.35*vn*ny;
-    if(Math.abs(f.omega)>4)beep(520,.05,'square',.05);
+    if(Math.abs(f.omega)>4)onFlipperHit(f,cx,cy);
   }
 }
 function stepFlippers(dt){
   for(var i=0;i<2;i++){var f=flippers[i],goal=f.pressed?f.active:f.rest;
-    var speed=f.pressed?92:52,prev=f.ang; /* v0.5.1 fix: 0ms 반응 — 누른 첫 프레임에 바로 올라감(약 12ms) */
+    var boost=f.snap>0;if(boost)f.snap=Math.max(0,f.snap-dt);
+    var speed=f.pressed?(boost?132:92):52,prev=f.ang; /* v1.0.0: 누른 순간 +35% 스냅 뒤 다음 프레임 보강(×1.43) */
     if(f.ang<goal)f.ang=Math.min(goal,f.ang+speed*dt);
     else f.ang=Math.max(goal,f.ang-speed*dt);
     f.omega=(f.ang-prev)/Math.max(dt,0.001);}
@@ -1128,7 +1189,13 @@ function physics(dt){
 var btnL=document.getElementById('btnL'),btnR=document.getElementById('btnR'),
     btnLaunch=document.getElementById('btnLaunch');
 function pressFlipper(side,on){
-  flippers[side<0?0:1].pressed=on;
+  var f=flippers[side<0?0:1];
+  if(f.pressed===on)return;
+  f.pressed=on;
+  if(on&&state==='play'){
+    /* v1.0.0: 체감 지연 0% — 콜백 안에서 즉시 첫 각도 +35% 스냅 점프 + 다음 물리 프레임 보강 */
+    f.ang+=(f.active-f.ang)*0.35;f.snap=0.05;
+  }
   if(side<0?btnL:btnR)(side<0?btnL:btnR).classList.toggle('on',on);
   if(on)beep(240,.04,'square',.03);
 }
@@ -1149,10 +1216,11 @@ bindHold(btnR,function(){pressFlipper(1,true);},function(){pressFlipper(1,false)
 function startCharge(){
   if(state!=='ready'||charging)return;
   charging=true;charge=0;chargeDir=1;
-  btnLaunch.classList.add('on');powerBar.style.width='2%';
+  if(btnLaunch)btnLaunch.classList.add('on');
+  if(powerBar)powerBar.style.width='2%';
 }
 function releaseCharge(){
-  if(!charging)return;charging=false;powerBar.style.width='0%';btnLaunch.classList.remove('on');
+  if(!charging)return;charging=false;if(powerBar)powerBar.style.width='0%';if(btnLaunch)btnLaunch.classList.remove('on');
   if(state!=='ready')return;
   /* v0.5.1: 새 판의 첫 발사 = 한 판 시작 (익명 통계) */
   if(ballsLeft===MAX_BALLS&&score===0&&level===1&&typeof Stats!=='undefined')Stats.gameStart();
@@ -1248,7 +1316,8 @@ function releaseAllInputs(){
   ptrSides={};ptrCount.left=0;ptrCount.right=0;flipHeld.left=flipHeld.right=false;flipKey.left=flipKey.right=false;
   setFlipHeld(-1,'ptr',false);setFlipHeld(1,'ptr',false);setFlipHeld(-1,'key',false);setFlipHeld(1,'key',false);
   pullId=null;charging=false;charge=0;
-  if(btnLaunch){powerBar.style.width='0%';btnLaunch.classList.remove('on');}
+  if(btnLaunch)btnLaunch.classList.remove('on');
+  if(powerBar)powerBar.style.width='0%';
 }
 /* v0.5.1 fix: 시작 화면·모달이 열려 있으면 게임 키(Z / A D ← → Space)를 무시한다 */
 function gameKeysBlocked(e){
@@ -1312,6 +1381,7 @@ function frame(now){
   if(!(dt>=0))dt=0.016;
   if(document.hidden){requestAnimationFrame(frame);return;}
   realT+=dt;
+  if(typeof perfTick==='function')perfTick(dt);
   /* v0.5.0: 팝업(설정·VIP·출석·초대·마음 전하기·모의 광고)이 열려 있으면 게임만 잠시 홀드 */
   var held=(typeof uiHold!=='undefined')&&uiHold;
   if(!held){
@@ -1333,13 +1403,16 @@ function frame(now){
       /* 빠르게 날아갈 때만 불티·별가루·이온 불똥이 뒤로 튀김 — 시각 전용, 물리 무관 */
       if(state==='play'){
         var bspd=Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy);
-        if(bspd>300&&Math.random()<Math.min(0.95,bspd/1100)){
-          var emKind=Math.random();var kind=emKind<0.42?1:(emKind<0.66?2:0); /* 1=별가루 2=이온 불똥 0=불티 */
-          var emLife=(kind===1?0.34:0.30)+Math.random()*(kind===1?0.42:0.34);
-          embers.push({x:ball.x+(Math.random()-.5)*9,y:ball.y+(Math.random()-.5)*9,z:ball.z+(Math.random()-.5)*4,
-            vx:-ball.vx*0.10+(Math.random()-.5)*92,vy:-ball.vy*0.10+(Math.random()-.5)*92-40,
-            life:emLife,max:emLife,size:(kind===1?1.5:1.25)+Math.random()*(kind===1?1.9:1.7),kind:kind,rot:Math.random()*1.4,tw:Math.random()*6.283});
-          if(embers.length>110)embers.splice(0,embers.length-110);
+        if(bspd>260&&Math.random()<Math.min(0.80,bspd/1500)){
+          /* v1.0.0: 짧은 제트 불꽃 꼬리 뒤쪽에서만 작은 반짝 불씨가 짧게 튀어나간다 (산만함 0%) */
+          var emKind=Math.random();var kind=emKind<0.40?1:(emKind<0.70?2:0); /* 1=금빛 불씨 2=청백 불똥 0=주황 불티 */
+          var emLife=0.14+Math.random()*0.20;
+          var back=6+Math.random()*22;
+          var bsx=ball.vx,bsy=ball.vy,bsp=Math.sqrt(bsx*bsx+bsy*bsy)||1;
+          embers.push({x:ball.x-bsx/bsp*back+(Math.random()-.5)*4,y:ball.y-bsy/bsp*back+(Math.random()-.5)*4,z:ball.z+(Math.random()-.5)*3,
+            vx:-bsx*0.05+(Math.random()-.5)*46,vy:-bsy*0.05+(Math.random()-.5)*46-18,
+            life:emLife,max:emLife,size:(kind===1?1.2:1.0)+Math.random()*1.3,kind:kind,rot:Math.random()*1.4,tw:Math.random()*6.283});
+          if(embers.length>70)embers.splice(0,embers.length-70);
         }
       }
     }else if(trail.length){trail.shift();}
@@ -1416,6 +1489,25 @@ function detectPerf(){
   return PERF;
 }
 detectPerf();
+/* v1.0.0: 로딩 직후 실측 프레임이 24fps 미만이면 그림자 맵을 512로 자동 경량화 (한 번만 · 실제 경과 시간 기준) */
+var _perfFirst=0,_perfStart=0,_perfN=0,_perfDone=false,_perfFps=0;
+function perfTick(dt){
+  if(_perfDone||document.hidden)return;
+  var now=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
+  if(!_perfFirst){_perfFirst=now;return;}
+  if(!_perfStart){if(now-_perfFirst>=1600)_perfStart=now;return;}
+  _perfN++;
+  var el=now-_perfStart;if(el<2000)return;
+  _perfFps=_perfN/(el/1000);_perfDone=true;
+  if(_perfFps<24&&PERF.shadow>512&&typeof dirLight!=='undefined'&&dirLight){
+    PERF.shadow=512;PERF.degraded=true;
+    try{
+      if(dirLight.shadow&&dirLight.shadow.map){dirLight.shadow.map.dispose();dirLight.shadow.map=null;}
+      dirLight.shadow.mapSize.width=512;dirLight.shadow.mapSize.height=512;
+      if(typeof renderer!=='undefined'&&renderer&&renderer.shadowMap)renderer.shadowMap.needsUpdate=true;
+    }catch(e){}
+  }
+}
 
 function wx(gx){return (gx-210)*U;}
 function wz(gy){return (gy-340)*U;}
@@ -1452,7 +1544,7 @@ var bumperMeshes=[],targetMeshes=[],sensorMeshes=[],flipperMeshes=[],slingMeshes
 var spinnerGroup=null,moverGroup=null,moverData=null,gateMesh=null;
 var glassSlideGroups=[],pillarMeshes=[],labelSprites=[];
 var rampVisuals=[],rampGlow=[0,0];
-var ringMeshes=[],shockMeshes=[];
+var ringMeshes=[],shockMeshes=[],wallMeshes=[];
 var beamPivots=[],ledDots=[],starShell=null,nebulaSprite=null,bgTex=null;
 var ballGroup=null,ballMesh=null,ballCore=null,ballInner=null,ballHalo=null,ballFlare=null;
 var fireRib=null,ionRib=null,emberPts=null,partPts=null;
@@ -2019,9 +2111,9 @@ function buildWallsAndSlings(){
     var a=W3(s.x1,s.y1,0),b=W3(s.x2,s.y2,0);a.y=0.26;b.y=0.26;
     var thick=(i>=1&&i<=9)?0.062:0.045;
     var core=tubeBetween(a,b,thick,getCoreMat(col));
-    table.add(core);
+    table.add(core);wallMeshes.push(core);
     var gl=tubeBetween(a,b,(i>=1&&i<=9)?0.19:0.14,getGlowMat(col,.14));
-    table.add(gl);
+    table.add(gl);wallMeshes.push(gl);
   }
   /* 게이트: 발사 통로 입구 빗면(340,168 - 402,130) — 닫히면 금빛 */
   gateMesh=new THREE.Group();
@@ -2105,18 +2197,18 @@ function buildBumpers(){
   });
 }
 
-/* ---------- 회전 십자 ---------- */
+/* ---------- 회전 십자 (v1.0.0: 럭셔리 황금빛 업그레이드) ---------- */
 function buildSpinner(){
   spinnerGroup=new THREE.Group();
-  var chrome=new THREE.MeshStandardMaterial({color:0xa9bad6,metalness:0.92,roughness:0.22});
+  /* 폴리시드 골드 메탈 0xffd56b / 0xffaa2b + 따뜻한 금빛 발광 허브 (기존 은백·보라 0%) */
+  var chrome=new THREE.MeshStandardMaterial({color:0xffd56b,metalness:0.95,roughness:0.16,emissive:0x6b3d05,emissiveIntensity:0.35});
   var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.54,0.58,0.78,24),chrome);
   hub.position.y=0.39;hub.castShadow=true;spinnerGroup.add(hub);
-  var hubMat=new THREE.MeshStandardMaterial({color:0xb69bff,emissive:0x8a5cff,emissiveIntensity:2.4,roughness:0.18});
+  var hubMat=new THREE.MeshStandardMaterial({color:0xffe08a,emissive:0xffaa2b,emissiveIntensity:2.4,roughness:0.16,metalness:0.55});
   var hubBall=new THREE.Mesh(new THREE.SphereGeometry(0.30,18,14),hubMat);
   hubBall.position.y=0.86;spinnerGroup.add(hubBall);
-  /* v0.5.1 fix: 중앙 회전 십자 — 더 크고 더 밝게 빛나는 팔·코어 */
-  var armMat=new THREE.MeshStandardMaterial({color:0xe6ecff,metalness:0.85,roughness:0.2,emissive:0x8a5cff,emissiveIntensity:0.65});
-  var armGlowMat=new THREE.MeshBasicMaterial({color:0xb69bff,transparent:true,opacity:0.34,blending:THREE.AdditiveBlending,depthWrite:false});
+  var armMat=new THREE.MeshStandardMaterial({color:0xffd56b,metalness:0.92,roughness:0.14,emissive:0xffaa2b,emissiveIntensity:0.65});
+  var armGlowMat=new THREE.MeshBasicMaterial({color:0xffc14a,transparent:true,opacity:0.34,blending:THREE.AdditiveBlending,depthWrite:false});
   var armLen=spinner.r*U; /* 1.8 */
   for(var k=0;k<4;k++){
     var arm=new THREE.Mesh(new THREE.BoxGeometry(armLen,0.20,0.24),armMat);
@@ -2126,10 +2218,10 @@ function buildSpinner(){
     var glowArm=new THREE.Mesh(new THREE.BoxGeometry(armLen,0.30,0.36),armGlowMat);
     glowArm.position.set(armLen/2,0.55,0);holder.add(glowArm);
     spinnerGroup.add(holder);
-    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.22,14,12),new THREE.MeshBasicMaterial({color:0xf2ecff}));
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.22,14,12),new THREE.MeshBasicMaterial({color:0xfff3cc}));
     tip.position.set(armLen,0.55,0);holder.add(tip);
   }
-  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:getGlowTexture(),color:0x9b7bff,transparent:true,opacity:0.22,blending:THREE.AdditiveBlending,depthWrite:false}));
+  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:getGlowTexture(),color:0xffbe45,transparent:true,opacity:0.26,blending:THREE.AdditiveBlending,depthWrite:false}));
   halo.scale.set(3.8,3.8,1);halo.position.y=0.55;spinnerGroup.add(halo);
   spinnerGroup.position.set(wx(spinner.x),0,wz(spinner.y));
   table.add(spinnerGroup);
@@ -2479,8 +2571,9 @@ function buildComet(){
   /* v0.5.1 fix: 밝은 내부 청백 글로우 + 선명한 바깥 붉은 주황 고리 (황금 핵이 묻히지 않게 크기·농도 조절) */
   ballInner=new THREE.Sprite(new THREE.SpriteMaterial({map:getGlowTexture(),color:0x16a2ff,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false})); /* 공 표면 위에 그려지는 내부 파란 불꽃 */
   ballInner.scale.set(R*2.0,R*2.0,1);ballGroup.add(ballInner);
-  ballHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:getRingGlowTexture(),color:0xff4a1a,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
-  ballHalo.scale.set(R*4.8,R*4.8,1);ballGroup.add(ballHalo);
+  /* v1.0.0: 뻣뻣한 주황 고리 테두리(getRingGlowTexture) 완전 제거 → 공 뒤 은은한 따뜻한 잔광만 */
+  ballHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:getGlowTexture(),color:0xffb060,transparent:true,opacity:0.42,blending:THREE.AdditiveBlending,depthWrite:false}));
+  ballHalo.scale.set(R*2.9,R*2.9,1);ballGroup.add(ballHalo);
   ballFlare=new THREE.Sprite(new THREE.SpriteMaterial({map:getStarTexture(),color:0xfff0c4,transparent:true,opacity:0.36,blending:THREE.AdditiveBlending,depthWrite:false}));
   ballFlare.scale.set(R*4.0,R*4.0,1);ballGroup.add(ballFlare);
   table.add(ballGroup);
@@ -2503,17 +2596,55 @@ function buildComet(){
   pg2.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cap2*3),3));
   var pm=new THREE.PointsMaterial({size:0.36,map:getStarTexture(),vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
   partPts=new THREE.Points(pg2,pm);partPts.frustumCulled=false;table.add(partPts);
+
+  /* v1.0.0: 플리퍼 타격 파동 고리 풀 (얇은 청백/금빛 확장 링 4개 재사용) */
+  for(var fi2=0;fi2<4;fi2++){
+    var fsMat=new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+    var fsMesh=new THREE.Mesh(new THREE.RingGeometry(0.30,0.37,44),fsMat);
+    fsMesh.rotation.x=-Math.PI/2;fsMesh.position.y=0.42;fsMesh.visible=false;table.add(fsMesh);
+    flipShocks.push({mesh:fsMesh,mat:fsMat,t0:-9,x:0,y:0});
+  }
+}
+/* v1.0.0: 플리퍼 타격 순간 접촉 지점에서 퍼지는 얇은 파동 고리 (CORE onFlipperHit 에서 호출) */
+var flipShocks=[],flipShockIdx=0;
+function onFlipperSpark(x,y,f){
+  if(!flipShocks.length)return;
+  var sh=flipShocks[(flipShockIdx++)%flipShocks.length];
+  sh.t0=realT;sh.x=x;sh.y=y;
+  sh.mesh.position.set(wx(x),0.42,wz(y));
+  sh.mat.color.setHex((flipShockIdx%2===0)?0xffd166:0x9beaff);
+  sh.mat.opacity=0.95;sh.mesh.visible=true;
+}
+var _flameTex=null;
+function getFlameTexture(){ /* v1.0.0: 부드러운 불꽃 스트리밍 텍스처 (가장자리·꼬리 끝으로 갈수록 투명) */
+  if(_flameTex)return _flameTex;
+  var c=makeCanvas(64,128),g=c.getContext('2d');
+  var img=g.createImageData(64,128),d=img.data;
+  for(var y=0;y<128;y++){
+    var vv=(127-y)/127; /* uv v=0(꼬리 끝, 아래쪽) → 1(공 쪽) */
+    for(var x=0;x<64;x++){
+      var u=x/63,du=Math.abs(u-0.5)*2;
+      var edge=Math.max(0,1-du);
+      var a=Math.pow(edge,1.45)*(0.16+0.84*Math.pow(vv,0.72));
+      var o=(y*64+x)*4;
+      d[o]=255;d[o+1]=255;d[o+2]=255;d[o+3]=Math.round(255*Math.max(0,Math.min(1,a)));
+    }
+  }
+  g.putImageData(img,0,0);
+  _flameTex=new THREE.CanvasTexture(c);_flameTex.needsUpdate=true;
+  return _flameTex;
 }
 function makeRibbon(maxPts,opacity){
   var geo=new THREE.BufferGeometry();
-  var pos=new Float32Array(maxPts*2*3),col=new Float32Array(maxPts*2*3);
+  var pos=new Float32Array(maxPts*2*3),col=new Float32Array(maxPts*2*3),uv=new Float32Array(maxPts*2*2);
   geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
   var idx=[];for(var i=0;i<maxPts-1;i++){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
   geo.setIndex(idx);
-  var mat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:opacity,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  var mat=new THREE.MeshBasicMaterial({map:getFlameTexture(),vertexColors:true,transparent:true,opacity:opacity,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
   var mesh=new THREE.Mesh(geo,mat);mesh.frustumCulled=false;mesh.visible=false;table.add(mesh);
-  return {mesh:mesh,geo:geo,pos:pos,col:col,cap:maxPts};
+  return {mesh:mesh,geo:geo,pos:pos,col:col,uv:uv,cap:maxPts};
 }
 
 /* ---------- 네온 스포트라이트 빔 6 + 위쪽 발광 ---------- */
@@ -2649,7 +2780,7 @@ function syncScene(){
   if(ballMesh)ballMesh.rotation.y=-ball.spin;
   var pulse=1+0.06*Math.sin(tt*9.0);
   if(ballInner)ballInner.scale.set(R*2.0*pulse,R*2.0*pulse,1);
-  if(ballHalo)ballHalo.scale.set(R*4.8*pulse,R*4.8*pulse,1);
+  if(ballHalo)ballHalo.scale.set(R*2.9*pulse,R*2.9*pulse,1);
   if(ballFlare){ballFlare.material.rotation=tt*0.7;ballFlare.scale.set(R*4.0*pulse,R*4.0*pulse,1);}
 
   /* ---- 쌍꼬리 리본 (진짜 3D 공간) ---- */
@@ -2683,10 +2814,20 @@ function syncScene(){
   /* ---- 중앙 회전 십자 ---- */
   if(spinnerGroup){
     spinnerGroup.rotation.y=-spinner.ang;
-    spinnerGroup.userData.armMat.emissiveIntensity=0.65+2.4*spinner.flash;
-    spinnerGroup.userData.armGlowMat.opacity=0.30+0.50*spinner.flash+0.07*Math.sin(tt*4.5);
-    spinnerGroup.userData.hubMat.emissiveIntensity=2.2+2.6*spinner.flash;
-    spinnerGroup.userData.halo.material.opacity=0.20+0.55*spinner.flash;
+    spinnerGroup.userData.armMat.emissiveIntensity=0.70+2.9*spinner.flash;
+    spinnerGroup.userData.armGlowMat.opacity=0.30+0.55*spinner.flash+0.07*Math.sin(tt*4.5);
+    spinnerGroup.userData.hubMat.emissiveIntensity=2.4+3.4*spinner.flash;
+    spinnerGroup.userData.halo.material.opacity=0.24+0.62*spinner.flash;
+  }
+
+  /* ---- v1.0.0: 플리퍼 타격 파동 고리 ---- */
+  for(i=0;i<flipShocks.length;i++){
+    var fsh=flipShocks[i],fage=tt-fsh.t0;
+    if(fage>=0&&fage<0.34){
+      var fp=fage/0.34,fsS=1+fp*5.2;
+      fsh.mesh.visible=true;fsh.mesh.scale.set(fsS,fsS,1);
+      fsh.mat.opacity=Math.pow(1-fp,1.3)*0.95;
+    }else if(fsh.mesh.visible)fsh.mesh.visible=false;
   }
 
   /* ---- 좌우 이동 장애물 ---- */
@@ -2848,81 +2989,89 @@ function ionColor(f,out){
   var k=0.3+0.7*f;
   out.setRGB(r/255*k,g/255*k,b/255*k);
 }
-/* v0.5.1 fix: 쌍꼬리 리본 — 공의 실시간 위치 기록(trail)을 매 프레임 균등 재샘플해
-   공 뒤 속도 벡터 방향으로 매끈하게 이어 붙인다. 흔들림(sway) 없음 · 순간이동 구간은 잘라낸다. */
-var _trailPts=[],_trailT=[];
+/* v1.0.0: 짧은 제트 불꽃 이중 꼬리 — 공 진행 방향 정반대 일직선(흔들림 0) · 부드러운 텍스처 스프라이트 리본
+   길이 = 구슬 지름 × 2.5~3.5배(속도 비례) · 안쪽 청백 플라즈마 스트림 + 바깥 붉은 주황 불꽃 · 작은 반짝 불씨(emberPts) */
+var _trailPts=[],_trailT=[],_jetDir=new THREE.Vector3(),_jetA=new THREE.Vector3();
+function jetFireColor(f,out){ /* f=0 공(머리) → 1 꼬리 끝 */
+  var r,g,b,k;
+  if(f<0.18){var t=f/0.18;r=255;g=lerpNum(248,205,t);b=lerpNum(206,90,t);k=1.0-0.10*t;}
+  else if(f<0.50){var t2=(f-0.18)/0.32;r=255;g=lerpNum(205,86,t2);b=lerpNum(90,22,t2);k=lerpNum(0.90,0.74,t2);}
+  else{var t3=(f-0.50)/0.50;r=lerpNum(255,170,t3);g=lerpNum(86,24,t3);b=lerpNum(22,10,t3);k=lerpNum(0.74,0.0,t3);}
+  out.setRGB(r/255*k,g/255*k,b/255*k);
+}
+function jetIonColor(f,out){ /* f=0 공(머리) → 1 플라즈마 끝 — 청백(시안) 스트림 */
+  var r,g,b,k;
+  if(f<0.35){var t=f/0.35;r=lerpNum(120,70,t);g=lerpNum(220,195,t);b=255;k=lerpNum(1.0,0.90,t);}
+  else{var t2=(f-0.35)/0.65;r=lerpNum(70,40,t2);g=lerpNum(195,140,t2);b=255;k=lerpNum(0.90,0.0,t2);}
+  out.setRGB(r/255*k,g/255*k,b/255*k);
+}
 function updateTrail(tt){
+  if(!fireRib||!ionRib)return;
   var n=trail.length;
-  if(state==='over'||n<2){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
-  var k,i,start=0;
-  for(k=n-1;k>0;k--){ /* 발사·리셋·구멍 낙하 같은 순간이동(>52px)이 있으면 그 앞쪽 기록은 버린다 */
-    var jx=trail[k].x-trail[k-1].x,jy=trail[k].y-trail[k-1].y,jz=(trail[k].z-trail[k-1].z)*1.4;
-    if(jx*jx+jy*jy+jz*jz>52*52){start=k;break;}
-  }
-  var m=n-start;
-  if(m<2){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
-  /* 최신(공) → 과거 순으로 뒤집어 누적 길이 */
-  var rx=[],ry=[],rz=[],cum=[0],L=0;
-  for(i=0;i<m;i++){
-    var q=trail[start+m-1-i];
-    rx.push(q.x);ry.push(q.y);rz.push(q.z);
-    if(i>0){
-      var ddx=rx[i]-rx[i-1],ddy=ry[i]-ry[i-1],ddz=(rz[i]-rz[i-1])*1.4;
-      L+=Math.sqrt(ddx*ddx+ddy*ddy+ddz*ddz);cum.push(L);
-    }
-  }
-  if(L<5){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
-  var N=Math.min(26,Math.max(4,m*3+2));
-  if(N>fireRib.cap)N=fireRib.cap;
-  /* 균등 재샘플: i=0 꼬리 끝(과거) → i=N-1 공(현재) */
+  if(state==='over'||state==='ready'||n<2){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
+  var q1=trail[n-1],q0=trail[n-2];
+  var gdx=q1.x-q0.x,gdy=q1.y-q0.y,gdz=(q1.z-q0.z)*1.4;
+  var gdist=Math.sqrt(gdx*gdx+gdy*gdy+gdz*gdz);
+  var spd=(state==='play')?Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy):0;
+  if(gdist<0.8&&spd<24){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
+  /* 진행 방향(월드) — 공쪽(q1) → 이전(q0). 꼬리는 정확히 그 반대 일직선 */
+  _jetDir.set(wx(q1.x)-wx(q0.x),(wy(q1.z)+0.33)-(wy(q0.z)+0.33),wz(q1.y)-wz(q0.y));
+  if(_jetDir.lengthSq()<1e-10){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
+  _jetDir.normalize();
+  var D=ball.r*2*COMET_SCALE;                 /* 구슬 지름 18.9px */
+  var ratio=spd>24?spd:(state==='ramp'?520:0);
+  var tSp=Math.max(0,Math.min(1,ratio/1000));
+  var flick=1+0.05*Math.sin(tt*52)+0.03*Math.sin(tt*31+1.3);
+  var ratioLen=Math.max(2.5,Math.min(3.5,(2.5+1.0*tSp)*flick)); /* 구슬 지름의 2.5~3.5배 (상한 고정) */
+  var jetLen=D*ratioLen*U;                    /* 월드 길이 */
+  var R=ball.r*COMET_SCALE*U;                 /* 0.4725 (105% 그대로) */
+  var N=14;
+  var headX=wx(ball.x),headY=wy(ball.z)+0.33,headZ=wz(ball.y);
+  var i;
   for(i=0;i<N;i++){
-    var s=L*(1-i/(N-1)),seg=1;
-    while(seg<m-1&&cum[seg]<s)seg++;
-    var c0=cum[seg-1],c1=cum[seg]||(c0+1e-6),t0=(s-c0)/((c1-c0)||1);
-    if(t0<0)t0=0;else if(t0>1)t0=1;
+    var f=i/(N-1),dist=jetLen*f;
     if(!_trailPts[i])_trailPts[i]=new THREE.Vector3();
-    _trailPts[i].set(
-      wx(rx[seg-1]+(rx[seg]-rx[seg-1])*t0),
-      wy(rz[seg-1]+(rz[seg]-rz[seg-1])*t0)+0.33,
-      wz(ry[seg-1]+(ry[seg]-ry[seg-1])*t0));
+    _trailPts[i].set(headX-_jetDir.x*dist,headY-_jetDir.y*dist,headZ-_jetDir.z*dist);
   }
-  /* 접선(속도 방향)과 카메라를 향한 폭 방향 */
   for(i=0;i<N;i++){
-    var pa=_trailPts[Math.max(0,i-1)],pb=_trailPts[Math.min(N-1,i+1)];
-    _ta.subVectors(pb,pa);
-    if(_ta.lengthSq()<1e-10)_ta.set(0,0,1);
-    _ta.normalize();
     _tc.subVectors(camLocal,_trailPts[i]).normalize();
-    _ts.crossVectors(_ta,_tc);
+    _ts.crossVectors(_jetDir,_tc);
     if(_ts.lengthSq()<1e-10)_ts.set(1,0,0);
     _ts.normalize();
     if(!_trailT[i])_trailT[i]=new THREE.Vector3();
     _trailT[i].copy(_ts);
   }
-  var fpos=fireRib.pos,fcol=fireRib.col,ipos=ionRib.pos,icol=ionRib.col;
+  var fpos=fireRib.pos,fcol=fireRib.col,fuv=fireRib.uv;
+  var ipos=ionRib.pos,icol=ionRib.col,iuv=ionRib.uv;
   for(i=0;i<N;i++){
-    var f=i/(N-1),P=_trailPts[i],S=_trailT[i],o=i*6;
-    /* --- 바깥 불꽃 리본: 진홍 → 주홍 → 황금 (공 쪽이 가장 넓고 밝다) --- */
-    var fw=(1.8+11.5*Math.pow(f,1.1))*COMET_SCALE*U*0.5;
+    var f=i/(N-1),P=_trailPts[i],S=_trailT[i],o=i*6,u=i*4,v=1-f; /* uv v: 꼬리끝 0 → 공 1 */
+    /* 바깥 붉은 주황 불꽃 — 공 쪽이 넓고 꼬리 끝으로 뾰족하게 */
+    var fw=R*0.96*Math.pow(1-f,0.92)+0.004;
     fpos[o]=P.x+S.x*fw;fpos[o+1]=P.y+S.y*fw;fpos[o+2]=P.z+S.z*fw;
     fpos[o+3]=P.x-S.x*fw;fpos[o+4]=P.y-S.y*fw;fpos[o+5]=P.z-S.z*fw;
-    fireColor(f,_a);
+    jetFireColor(f,_a);
     fcol[o]=_a.r;fcol[o+1]=_a.g;fcol[o+2]=_a.b;
     fcol[o+3]=_a.r;fcol[o+4]=_a.g;fcol[o+5]=_a.b;
-    /* --- 안쪽 이온(청백) 리본 --- */
-    var iw=(1.0+5.4*Math.pow(f,1.35))*COMET_SCALE*U*0.5;
-    ipos[o]=P.x+S.x*iw;ipos[o+1]=P.y+S.y*iw+0.012;ipos[o+2]=P.z+S.z*iw;
-    ipos[o+3]=P.x-S.x*iw;ipos[o+4]=P.y-S.y*iw+0.012;ipos[o+5]=P.z-S.z*iw;
-    ionColor(f,_b);
+    fuv[u]=0;fuv[u+1]=v;fuv[u+2]=1;fuv[u+3]=v;
+    /* 안쪽 청백 플라즈마 스트림 — 바깥보다 짧고(0.80) 가늘게 */
+    var fi=Math.min(1,f/0.80);
+    _jetA.set(headX-_jetDir.x*jetLen*0.80*fi,headY-_jetDir.y*jetLen*0.80*fi,headZ-_jetDir.z*jetLen*0.80*fi);
+    var iw=R*0.58*Math.pow(1-fi,0.85)+0.003;
+    ipos[o]=_jetA.x+S.x*iw;ipos[o+1]=_jetA.y+S.y*iw+0.012;ipos[o+2]=_jetA.z+S.z*iw;
+    ipos[o+3]=_jetA.x-S.x*iw;ipos[o+4]=_jetA.y-S.y*iw+0.012;ipos[o+5]=_jetA.z-S.z*iw;
+    jetIonColor(fi,_b);
     icol[o]=_b.r;icol[o+1]=_b.g;icol[o+2]=_b.b;
     icol[o+3]=_b.r;icol[o+4]=_b.g;icol[o+5]=_b.b;
+    iuv[u]=0;iuv[u+1]=1-fi;iuv[u+2]=1;iuv[u+3]=1-fi;
   }
   fireRib.geo.attributes.position.needsUpdate=true;
   fireRib.geo.attributes.color.needsUpdate=true;
+  fireRib.geo.attributes.uv.needsUpdate=true;
   fireRib.geo.setDrawRange(0,(N-1)*6);
   fireRib.mesh.visible=true;
   ionRib.geo.attributes.position.needsUpdate=true;
   ionRib.geo.attributes.color.needsUpdate=true;
+  ionRib.geo.attributes.uv.needsUpdate=true;
   ionRib.geo.setDrawRange(0,(N-1)*6);
   ionRib.mesh.visible=true;
 }
@@ -3085,7 +3234,7 @@ function draw(){
 /* ===== i18n ===== */
 var I18N={
 ko:{
- 'app.title':'스카이 레일 핀볼 Pi','app.docTitle':'스카이 레일 핀볼 Pi · v0.5.1',
+ 'app.title':'스카이 레일 핀볼 Pi','app.docTitle':'스카이 레일 핀볼 Pi · v1.0.0',
  'hud.score':'점수','hud.level':'단계','hud.balls':'공',
  'nav.vip':'👑 VIP 패스','nav.vipTime':'👑 VIP {t}','nav.checkinBase':'🎁 출석·부활권','nav.checkinTime':'🎁 부활권 {n}','nav.invite':'👥 친구 초대','nav.settings':'설정',
  'ctrl.slow':'늦게','ctrl.normal':'보통','ctrl.fast':'빠르게','ctrl.speedAria':'속도 선택','ctrl.soundOn':'소리 켬','ctrl.soundOff':'소리 끔',
@@ -3138,7 +3287,7 @@ ko:{
  'persp.desc':'지금 {d}° · TRUE 3D 카메라 — 위(0°)는 수직 위에서, 아래(65°)는 낮은 아케이드 각도',
  'persp.flat':'0° 평면','persp.tilt':'65° 입체',
  'angle.popAria':'놀이면 기울기 슬라이더','angle.trackAria':'놀이면 기울기 각도 — 위로 올리면 평면, 아래로 내리면 입체','angle.reset':'초기화 35°',
- 'start.kicker':'우주 핀볼 · v0.5.1','start.title':'스카이 레일 핀볼 Pi','start.motto':'당신의 따뜻한 말 한마디가 행복의 시작입니다.',
+ 'start.kicker':'우주 핀볼 · v1.0.0','start.title':'스카이 레일 핀볼 Pi','start.motto':'당신의 따뜻한 말 한마디가 행복의 시작입니다.',
  'start.inviteBtn':'친구 초대','start.seriesBtn':'dd오빠 시리즈','start.startBtn':'게임 시작',
  'start.calAria':'-SEP 26 출석 달력','start.recordAria':'🏆 최고 기록 · 통계','start.helpAria':'? 도움말','start.settingsAria':'⚙️ 설정 · 통계','start.langAria':'🌐 한국어 / English',
  'record.title':'🏆 최고 기록','record.bestScore':'최고 점수','record.bestLevel':'최고 단계','record.games':'누적 판 수','record.playTime':'사용 시간','record.tickets':'보유 부활권','record.streak':'연속 출석',
@@ -3146,7 +3295,7 @@ ko:{
  'record.periodTitle':'내 기기 기간별 기록','record.playedN':'{n}판',
  'rank.day':'일간','rank.week':'주간','rank.month':'월간','rank.year':'연간',
  'rank.rankN':'{n}위','rank.best':'최고 {s}','rank.deviceNote':'내 기기 기록 기준 · 전 세계 등수는 2027-01-07 서버 연동 후',
- 'msg.newBest':'NEW BEST!',
+ 'msg.newBest':'NEW BEST!','msg.endGame':'게임 종료','msg.finalScore':'최종 점수',
  'legal.privacy':'개인정보처리방침','legal.terms':'이용약관','legal.legalRow':'📄 약관·개인정보','legal.rowAria':'약관·개인정보 보기',
  'legal.privacyBody':'<h4>스카이 레일 핀볼 Pi · 개인정보처리방침</h4>'
   +'<p>스카이 레일 핀볼 Pi(이하 “게임”)는 회원가입·로그인 없이 브라우저에서 바로 즐기는 무료 웹 게임입니다. 게임을 즐기는 데 이름·전화번호·이메일·주소·위치 같은 개인정보를 묻지 않습니다.</p>'
@@ -3161,7 +3310,7 @@ ko:{
   +'<p>2. 부활권·VIP 패스 등 게임 안 아이템은 게임을 즐기기 위한 가상의 요소이며 현금 가치가 없습니다. 현재 실제 결제는 받지 않으며, VIP 패스 판매는 2027-01-07 Pi 결제 서버 연동 후에만 시작됩니다.</p>'
   +'<p>3. 점수와 기록은 이 기기에만 저장되므로 기기를 바꾸거나 사이트 데이터를 지우면 기록이 사라질 수 있습니다.</p>'
   +'<p>4. 서비스 내용·가격·기능은 사전 안내 후 바뀔 수 있으며, 게임은 있는 그대로 제공됩니다.</p>',
- 'help.title':'❓ 도움말','help.sub':'스카이 레일 핀볼 Pi · v0.5.1',
+ 'help.title':'❓ 도움말','help.sub':'스카이 레일 핀볼 Pi · v1.0.0',
  'help.l1':'<b>🎯 발사</b> — 공이 준비되면 오른쪽을 아래로 당겼다 놓으세요. 길게 당길수록 세게 날아가요.',
  'help.l2':'<b>🕹️ 플리퍼</b> — 화면 왼쪽·오른쪽 아무 곳이나 누르면 쳐요. (키보드 ← → · A D · Z /, 발사: Space)',
  'help.l3':'<b>😤 흔들기</b> — 도구줄 [흔들기]는 3회 · 위험한 자리의 공을 슬라이드 입구로 보내요.',
@@ -3176,14 +3325,15 @@ ko:{
  'series.g3':'Traveler Maze for Pi · 시즌 1','series.d3':'500단계 미로 · π 골인점',
  'series.g4':'택배는 사랑을 타고','series.d4':'동네 배달 자전거 · 택배는 사랑을 타고',
  'series.g5':'스카이 레일 핀볼 Pi','series.d5':'우주 핀볼 · 0°~65° 입체 기울기',
- 'stats.head':'관리자 통계 · 미리보기','stats.note':'미리보기 · 이 기기 기록만 (전 세계 합산은 2027-01-07 서버 연동 후)',
- 'stats.device':'익명 기기 ID','stats.colBucket':'구분','stats.colVisits':'방문','stats.colGames':'판 수','stats.colTime':'사용 시간','stats.colRewarded':'보상형 광고','stats.colInterstitial':'자동 광고','stats.colAdsTotal':'합계 광고',
- 'stats.bToday':'오늘','stats.b7':'7일','stats.b30':'30일','stats.bTotal':'누적',
+ 'stats.head':'관리자 통계 · 미리보기','stats.open':'📊 관리자 통계 보기','stats.title':'📊 관리자 통계','stats.badge':'미리보기','stats.colPeriod':'기간','stats.colBest':'최고 점수',
+ 'stats.note':'이 기기 기록만 · 서버 연동 전 미리보기',
+ 'stats.device':'익명 기기 ID','stats.colBucket':'구분','stats.colVisits':'방문','stats.colGames':'판 수','stats.colTime':'총 사용 시간','stats.colRewarded':'보상형 광고','stats.colInterstitial':'자동(전면) 광고','stats.colAdsTotal':'광고 합계',
+ 'stats.bToday':'오늘','stats.b7':'최근 7일','stats.b30':'최근 30일','stats.bTotal':'누적',
  'stats.best':'누적 최고 도달','stats.bestLevel':'{n}단계','stats.bestScoreLabel':'최고 점수','stats.points':'{n}점',
  'stats.csvBtn':'⬇ 엑셀(CSV) 내보내기','stats.csvDone':'CSV 파일을 내려받았어요 (UTF-8 · Excel에서 바로 열림)','stats.csvFail':'CSV 파일을 만들지 못했어요',
  'stats.syncNote':'서버 합산: 2027-01-07 연동 예정 (지금은 이 기기 기록만)',
  'stats.unitSec':'{n}초','stats.unitMin':'{n}분','stats.unitHour':'{h}시간 {m}분',
- 'stats.csvDate':'날짜','stats.csvVisits':'방문','stats.csvGames':'플레이 판 수','stats.csvMinutes':'사용 시간(분)','stats.csvRewarded':'보상형 광고','stats.csvInterstitial':'자동 광고','stats.csvAdsTotal':'합계 광고','stats.csvBestLevel':'최고 단계','stats.csvBestScore':'최고 점수','stats.csvToday':'합계(오늘)','stats.csv7':'합계(최근 7일)','stats.csv30':'합계(최근 30일)','stats.csvTotal':'합계(누적)','stats.csvDeviceId':'익명 기기 ID',
+ 'stats.csvDate':'날짜','stats.csvVisits':'방문','stats.csvGames':'판 수','stats.csvMinutes':'총 사용 시간(분)','stats.csvRewarded':'보상형 광고','stats.csvInterstitial':'자동(전면) 광고','stats.csvAdsTotal':'광고 합계','stats.csvBestLevel':'최고 단계','stats.csvBestScore':'최고 점수','stats.csvToday':'합계(오늘)','stats.csv7':'합계(최근 7일)','stats.csv30':'합계(최근 30일)','stats.csvTotal':'합계(누적)','stats.csvDeviceId':'익명 기기 ID',
  'ad.badge':'📺 광고 연동 준비 중 (체험용)','ad.title':'📺 광고 재생 중… (3초)','ad.note':'3초 뒤 자동으로 이어집니다','ad.noteLeft':'{s}초 남음 · 끝나면 자동으로 이어져요',
  'ad.notCompleted':'광고를 끝까지 보지 못해 보상이 지급되지 않았어요.',
  'toast.reviveAd':'📺 광고 시청 완료! 공 1개로 이어합니다!','toast.vipRevive':'👑 VIP 무료 이어하기! 공 1개 추가','toast.ticketRevive':'🎁 부활권 사용! 공 1개 추가',
@@ -3192,12 +3342,15 @@ ko:{
  'fb.privacy':'기기 내 임시 저장 (외부 전송 없음)','fb.send':'따뜻하게 보내기','fb.s4Title':'고맙습니다!','fb.s4Sub':'소중한 마음 잘 받았어요.',
  'fb.motto':'당신의 따뜻한 말 한마디가 <b class="fb-hi">행복</b>의 시작입니다.','fb.s4Greet':'오늘도 행복한 하루 되세요','fb.backToGame':'게임으로 돌아가기',
  'fb.savedNote':'이 기기에 안전하게 저장했어요 · 이메일 전송은 준비 중이에요','fb.copy':'복사','fb.copied':'복사했어요','fb.copyFail':'복사하지 못했어요 — 길게 눌러 복사해 주세요',
- 'fb.appsBtn':'⭐ Pi Apps에서 응원하기','fb.appsSoon':'공식 Pi Apps 스토어 링크는 정식 출시 때 연결돼요',
- 'fb.subjectFmt':'[스카이 레일 핀볼 Pi v0.5.1 | {cat} | {lang}] 전하는 말 한마디',
- 'foot.dev':'개발자 dd오빠','foot.series':'dd오빠 시리즈','common.close':'닫기'
+ 'fb.appsBtn':'Pi Apps에서 응원하기','fb.appsSoon':'공식 Pi Apps 스토어 링크는 정식 출시 때 연결돼요',
+ 'fb.subjectFmt':'[스카이 레일 핀볼 Pi v1.0.0 | {cat} | {lang}] 전하는 말 한마디',
+ 'foot.dev':'개발자 dd오빠','foot.series':'dd오빠 시리즈','common.close':'닫기',
+ 'pi.loginBtn':'로그인','pi.guest':'게스트','pi.loginAria':'Pi 계정으로 로그인','pi.loginDone':'@{username}','start.coinAria':'VIP 패스 · 광고 없는 패스',
+ 'pi.loggedIn':'✅ @{username}님, 로그인 완료!','pi.loginFail':'지금은 로그인할 수 없어요 — Pi 브라우저에서 다시 시도해 주세요',
+ 'pi.account':'π 계정 · {username}','pi.logout':'로그아웃','pi.loggedOut':'✅ 로그아웃했어요','pi.topLogout':'로그아웃'
 },
 en:{
- 'app.title':'Sky Rail Pinball Pi','app.docTitle':'Sky Rail Pinball Pi · v0.5.1',
+ 'app.title':'Sky Rail Pinball Pi','app.docTitle':'Sky Rail Pinball Pi · v1.0.0',
  'hud.score':'Score','hud.level':'Stage','hud.balls':'Balls',
  'nav.vip':'👑 VIP Pass','nav.vipTime':'👑 VIP {t}','nav.checkinBase':'🎁 Daily tickets','nav.checkinTime':'🎁 Tickets {n}','nav.invite':'👥 Invite','nav.settings':'Settings',
  'ctrl.slow':'Slow','ctrl.normal':'Normal','ctrl.fast':'Fast','ctrl.speedAria':'Speed','ctrl.soundOn':'Sound ON','ctrl.soundOff':'Sound OFF',
@@ -3250,7 +3403,7 @@ en:{
  'persp.desc':'Now {d}° · TRUE 3D camera — up (0°) is straight overhead, down (65°) is a low arcade angle',
  'persp.flat':'0° flat','persp.tilt':'65° 3D',
  'angle.popAria':'Playfield tilt slider','angle.trackAria':'Playfield tilt angle — up for flat, down for 3D','angle.reset':'Reset 35°',
- 'start.kicker':'Cosmic pinball · v0.5.1','start.title':'Sky Rail Pinball Pi','start.motto':'Your warm word is the start of happiness.',
+ 'start.kicker':'Cosmic pinball · v1.0.0','start.title':'Sky Rail Pinball Pi','start.motto':'Your warm word is the start of happiness.',
  'start.inviteBtn':'Invite','start.seriesBtn':'dd오빠 Series','start.startBtn':'Start Game',
  'start.calAria':'-SEP 26 check-in calendar','start.recordAria':'🏆 Best record · stats','start.helpAria':'? Help','start.settingsAria':'⚙️ Settings · stats','start.langAria':'🌐 Korean / English',
  'record.title':'🏆 Best record','record.bestScore':'High score','record.bestLevel':'Best stage','record.games':'Games played','record.playTime':'Play time','record.tickets':'Revive tickets','record.streak':'Check-in streak',
@@ -3258,7 +3411,7 @@ en:{
  'record.periodTitle':'This device by period','record.playedN':'{n} games',
  'rank.day':'Daily','rank.week':'Weekly','rank.month':'Monthly','rank.year':'Yearly',
  'rank.rankN':'#{n}','rank.best':'Best {s}','rank.deviceNote':'Based on this device · worldwide ranks after the 2027-01-07 server link',
- 'msg.newBest':'NEW BEST!',
+ 'msg.newBest':'NEW BEST!','msg.endGame':'End Game','msg.finalScore':'FINAL SCORE',
  'legal.privacy':'Privacy Policy','legal.terms':'Terms of Use','legal.legalRow':'📄 Terms & Privacy','legal.rowAria':'View terms and privacy',
  'legal.privacyBody':'<h4>Sky Rail Pinball Pi · Privacy Policy</h4>'
   +'<p>Sky Rail Pinball Pi (the “Game”) is a free browser game you can play without signing up or logging in. It never asks for personal information such as your name, phone number, email, address or location.</p>'
@@ -3273,7 +3426,7 @@ en:{
   +'<p>2. Revive tickets and the VIP pass are virtual in-game items with no cash value. No real payment is taken today; VIP pass sales start only after the 2027-01-07 Pi payment server link.</p>'
   +'<p>3. Scores and records are stored only on this device, so they may be lost if you change devices or clear site data.</p>'
   +'<p>4. Features, prices and content may change with notice; the Game is provided as is.</p>',
- 'help.title':'❓ Help','help.sub':'Sky Rail Pinball Pi · v0.5.1',
+ 'help.title':'❓ Help','help.sub':'Sky Rail Pinball Pi · v1.0.0',
  'help.l1':'<b>🎯 Launch</b> — when the ball is ready, pull down on the right side and release. Longer pull = stronger shot.',
  'help.l2':'<b>🕹️ Flippers</b> — tap anywhere on the left or right half of the screen to flip. (Keyboard ← → · A D · Z /, Launch: Space)',
  'help.l3':'<b>😤 Nudge</b> — the [Nudge] button has 3 charges · sends a ball in trouble toward a slide entrance.',
@@ -3288,14 +3441,15 @@ en:{
  'series.g3':'Traveler Maze for Pi · Season 1','series.d3':'500-stage maze · π goal',
  'series.g4':'Parcels Riding on Love','series.d4':'Neighborhood delivery bike · parcels on a love run',
  'series.g5':'Sky Rail Pinball Pi','series.d5':'Cosmic pinball · 0°~65° 3D tilt',
- 'stats.head':'Admin stats · preview','stats.note':'Preview · this device only (worldwide totals after the 2027-01-07 server)',
- 'stats.device':'Anonymous device ID','stats.colBucket':'Scope','stats.colVisits':'Visits','stats.colGames':'Games','stats.colTime':'Time','stats.colRewarded':'Rewarded ads','stats.colInterstitial':'Auto ads','stats.colAdsTotal':'All ads',
- 'stats.bToday':'Today','stats.b7':'7 days','stats.b30':'30 days','stats.bTotal':'Total',
+ 'stats.head':'Admin stats · preview','stats.open':'📊 View admin stats','stats.title':'📊 Admin stats','stats.badge':'Preview','stats.colPeriod':'Period','stats.colBest':'High score',
+ 'stats.note':'This device only · preview before the server link',
+ 'stats.device':'Anonymous device ID','stats.colBucket':'Scope','stats.colVisits':'Visits','stats.colGames':'Games','stats.colTime':'Total time','stats.colRewarded':'Rewarded ads','stats.colInterstitial':'Auto (fullscreen) ads','stats.colAdsTotal':'Ad total',
+ 'stats.bToday':'Today','stats.b7':'Last 7 days','stats.b30':'Last 30 days','stats.bTotal':'Total',
  'stats.best':'Best reached','stats.bestLevel':'Stage {n}','stats.bestScoreLabel':'High score','stats.points':'{n} pts',
  'stats.csvBtn':'⬇ Export Excel (CSV)','stats.csvDone':'CSV file downloaded (UTF-8 · opens directly in Excel)','stats.csvFail':'Could not create the CSV file',
  'stats.syncNote':'Server totals: coming 2027-01-07 (this device only for now)',
  'stats.unitSec':'{n}s','stats.unitMin':'{n}m','stats.unitHour':'{h}h {m}m',
- 'stats.csvDate':'Date','stats.csvVisits':'Visits','stats.csvGames':'Games played','stats.csvMinutes':'Time (minutes)','stats.csvRewarded':'Rewarded ads','stats.csvInterstitial':'Auto ads','stats.csvAdsTotal':'All ads','stats.csvBestLevel':'Best stage','stats.csvBestScore':'High score','stats.csvToday':'Total (today)','stats.csv7':'Total (last 7 days)','stats.csv30':'Total (last 30 days)','stats.csvTotal':'Total (all time)','stats.csvDeviceId':'Anonymous device ID',
+ 'stats.csvDate':'Date','stats.csvVisits':'Visits','stats.csvGames':'Games','stats.csvMinutes':'Total time (min)','stats.csvRewarded':'Rewarded ads','stats.csvInterstitial':'Auto (fullscreen) ads','stats.csvAdsTotal':'Ad total','stats.csvBestLevel':'Best stage','stats.csvBestScore':'High score','stats.csvToday':'Total (today)','stats.csv7':'Total (last 7 days)','stats.csv30':'Total (last 30 days)','stats.csvTotal':'Total (all time)','stats.csvDeviceId':'Anonymous device ID',
  'ad.badge':'📺 Ad SDK pending (preview ad)','ad.title':'📺 Playing ad… (3s)','ad.note':'Continues automatically after 3 seconds','ad.noteLeft':'{s}s left · continues automatically',
  'ad.notCompleted':'The ad was not completed, so no reward was given.',
  'toast.reviveAd':'📺 Ad complete! Continuing with +1 ball!','toast.vipRevive':'👑 VIP free continue! +1 ball','toast.ticketRevive':'🎁 Revive ticket used! +1 ball',
@@ -3304,9 +3458,12 @@ en:{
  'fb.privacy':'Saved temporarily on this device (nothing is sent)','fb.send':'Send warmly','fb.s4Title':'Thank you!','fb.s4Sub':'We received your kind words.',
  'fb.motto':'Your warm words are the beginning of <b class="fb-hi">happiness</b>.','fb.s4Greet':'Have a happy day','fb.backToGame':'Back to the game',
  'fb.savedNote':'Saved safely on this device · email delivery is coming soon','fb.copy':'Copy','fb.copied':'Copied','fb.copyFail':'Copy failed — press and hold to copy',
- 'fb.appsBtn':'⭐ Support on Pi Apps','fb.appsSoon':'The official Pi Apps store link will be connected at launch.',
- 'fb.subjectFmt':'[Sky Rail Pinball Pi v0.5.1 | {cat} | {lang}] A short note',
- 'foot.dev':'Developer dd오빠','foot.series':'dd오빠 Series','common.close':'Close'
+ 'fb.appsBtn':'Support on Pi Apps','fb.appsSoon':'The official Pi Apps store link will be connected at launch.',
+ 'fb.subjectFmt':'[Sky Rail Pinball Pi v1.0.0 | {cat} | {lang}] A short note',
+ 'foot.dev':'Developer dd오빠','foot.series':'dd오빠 Series','common.close':'Close',
+ 'pi.loginBtn':'Login','pi.guest':'Guest','pi.loginAria':'Log in with Pi account','pi.loginDone':'@{username}','start.coinAria':'VIP Pass · ad-free pass',
+ 'pi.loggedIn':'✅ Logged in as @{username}!','pi.loginFail':'Cannot log in right now — please try again in Pi Browser',
+ 'pi.account':'π Account · {username}','pi.logout':'Log out','pi.loggedOut':'✅ Logged out','pi.topLogout':'Log out'
 }
 };
 var lang='ko';
@@ -3446,7 +3603,7 @@ const Stats=(function(){
     setTimeout(function(){try{document.body.removeChild(a);}catch(e){}try{URL.revokeObjectURL(url);}catch(e){}},800);
     return csv;
   }
-  function payload(){return {app:'cosmic-pinball',version:'v0.5.1',deviceId:st.id,exportedAt:new Date().toISOString(),summary:summary(),days:st.days};}
+  function payload(){return {app:'cosmic-pinball',version:'v1.0.0',deviceId:st.id,exportedAt:new Date().toISOString(),summary:summary(),days:st.days};}
   function sync(){ /* 2027-01-07 공유 서버 연동 자리 — 주소가 비어 있으면 아무것도 보내지 않는다 */
     if(!STATS_API_BASE)return Promise.resolve({ok:false,reason:'local-only'});
     try{
@@ -3522,6 +3679,7 @@ var btnPass=$('btnPass'),btnPassText=$('btnPassText'),btnCheckin=$('btnCheckin')
     adOverlay=$('adOverlay'),adBadgeEl=$('adBadge'),adTitleEl=$('adTitle'),adBarFill=$('adBarFill'),adNoteEl=$('adNote'),
     btnAdRevive=$('btnAdRevive'),btnVipRevive=$('btnVipRevive'),btnTicketRevive=$('btnTicketRevive'),btnAgain=$('btnAgain'),
     statsDeviceIdEl=$('statsDeviceId'),statsBody=$('statsBody'),statsBestEl=$('statsBest'),statsCsvBtn=$('statsCsvBtn');
+var piLoginBtnEl=$('piLoginBtn'),piLogoutQuickBtnEl=$('piLogoutQuickBtn'),piChipEl=$('piChip'),adminStatsBtnEl=$('adminStatsBtn'),adminStatsOverlayEl=$('adminStatsOverlay'),statsCloseBtnEl=$('statsCloseBtn'),btnEndGameEl=$('btnEndGame'),accountRowEl=$('accountRow'),accountNameEl=$('accountName'),logoutBtnEl=$('logoutBtn'),startCoinBtnEl=$('startCoinBtn');
 
 function toast(msg,ms){
   if(!toastEl)return;
@@ -3533,7 +3691,7 @@ function toast(msg,ms){
 function setHint(key,vars){lastHintKey=key;lastHintVars=vars;elHint.textContent=t(key,vars);}
 
 /* ===== 오버레이 · 일시정지(홀드) ===== */
-var OVERLAY_IDS=['passOverlay','checkinOverlay','inviteOverlay','settingsOverlay','feedbackOverlay','adOverlay','recordOverlay','helpOverlay','seriesOverlay','legalOverlay'];
+var OVERLAY_IDS=['passOverlay','checkinOverlay','inviteOverlay','settingsOverlay','feedbackOverlay','adOverlay','recordOverlay','helpOverlay','seriesOverlay','legalOverlay','adminStatsOverlay'];
 var startOverlayOpen=true; /* v0.5.1: 시작 화면이 떠 있는 동안 게임은 잠시 홀드 (배경 핀볼 테이블은 계속 살아 움직임) */
 function syncHold(){
   var open=startOverlayOpen;
@@ -3547,16 +3705,63 @@ function hideOverlay(el){if(el){el.classList.add('hidden');syncHold();}}
 /* ===== Pi SDK (일반 브라우저/오프라인은 오류 없이 게스트) ===== */
 function piSdk(){try{return (window.Pi&&typeof window.Pi==='object')?window.Pi:null;}catch(e){return null;}}
 function piAdsReady(){var p=piSdk();return !!(p&&p.Ads&&typeof p.Ads.showAd==='function');}
-function initPiSdk(){
+/* v1.0.0: Pi 계정 로그인 상태 — 화면에는 아이디 앞 3자리 + *** 만 (전체 아이디 노출 0건) */
+var PI_STORAGE={username:'cosmicPinball.piUsername'};
+var ADMIN_USERNAMES=[atob('OTcwM3Nocw==')]; /* 관리자 1명 — 소문자 비교 전용, 화면 텍스트에 노출 안 함 */
+function piStoredUsername(){return lsGet(PI_STORAGE.username);}
+function maskUsername(u){var s=String(u||'').trim();return s?s.slice(0,3)+'***':'';}
+function isAdminUser(){try{return ADMIN_USERNAMES.indexOf(String(piState.username||piStoredUsername()||'').trim().toLowerCase())>=0;}catch(e){return false;}}
+function piIncompletePaymentFound(payment){/* 서버 연동 전에는 아무것도 하지 않는다 */}
+function piAuthenticate(){
   var p=piSdk();
-  if(!p||typeof p.init!=='function'){piState.status='unavailable';return false;}
+  if(!p||typeof p.authenticate!=='function'||piState.status==='unavailable'||piState.status==='error'){
+    toast(t('pi.loginFail'),2400);return Promise.resolve(null);
+  }
+  return Promise.resolve().then(function(){return p.authenticate(['username','payments'],piIncompletePaymentFound);}).then(function(res){
+    var u=res&&res.user?res.user:null;
+    if(u&&u.username){piState.username=String(u.username);lsSet(PI_STORAGE.username,piState.username);syncPiUI();syncInviteUI();
+      toast(t('pi.loggedIn',{username:maskUsername(piState.username)}),2400);return piState.username;}
+    toast(t('pi.loginFail'),2400);return null;
+  }).catch(function(e){toast(t('pi.loginFail'),2400);return null;});
+}
+function piLogout(){
+  piState.username='';
+  try{localStorage.removeItem(PI_STORAGE.username);}catch(e){}
+  syncPiUI();syncInviteUI();
+  toast(t('pi.loggedOut'),2200);
+  return true;
+}
+function syncPiUI(){
+  var name=String(piState.username||piStoredUsername()||'').trim();
+  var masked=maskUsername(name);
+  if(piLoginBtnEl){
+    var label;
+    if(name)label=masked; /* v1.0.0: ID 알약 앞 π 문자 제거 — [970*** | 로그아웃] 슬림 캡슐 */
+    else if(piState.status==='ready')label=t('pi.loginBtn');
+    else label=t('pi.guest');
+    if(piLoginBtnEl.textContent!==label)piLoginBtnEl.textContent=label;
+    piLoginBtnEl.setAttribute('aria-label',name?masked:t('pi.loginAria'));
+  }
+  if(piChipEl)piChipEl.classList.toggle('logged',!!name);
+  if(piLogoutQuickBtnEl)piLogoutQuickBtnEl.classList.toggle('hidden',!name);
+  if(accountRowEl)accountRowEl.classList.toggle('hidden',!name);
+  if(accountNameEl)accountNameEl.textContent=name?t('pi.account',{username:masked}):'';
+  var adminNow=isAdminUser();
+  if(adminStatsBtnEl)adminStatsBtnEl.classList.toggle('hidden',!adminNow);
+  if(!adminNow)closeAdminStats();
+}
+function initPiSdk(){
+  if(!piState.username)piState.username=piStoredUsername();
+  var p=piSdk();
+  if(!p||typeof p.init!=='function'){piState.loaded=false;piState.inited=false;piState.status='unavailable';syncPiUI();return false;}
   piState.loaded=true;
   try{
     var r=p.init({version:'2.0',sandbox:false});
-    if(r&&typeof r.then==='function'){r.then(function(){piState.inited=true;piState.status='ready';}).catch(function(e){piState.status='error';});}
+    if(r&&typeof r.then==='function'){r.then(function(){piState.inited=true;piState.status='ready';syncPiUI();}).catch(function(e){piState.status='error';syncPiUI();});}
     else{piState.inited=true;piState.status='ready';}
+    syncPiUI();
     return true;
-  }catch(e){piState.status='error';return false;}
+  }catch(e){piState.status='error';syncPiUI();return false;}
 }
 function showPiAd(type){
   var p=piSdk();
@@ -3921,7 +4126,7 @@ function fbSubmit(){
   var text=(fbTextEl?fbTextEl.value:'').trim().slice(0,FB_TEXT_MAX);
   if(!text){fbState.text='';syncFbUI();return null;}
   var cat=fbState.cat||'idea';
-  var entry={at:new Date().toISOString(),game:'스카이 레일 핀볼 Pi (Sky Rail Pinball Pi)',version:'v0.5.1',lang:lang,category:cat,categoryLabel:fbCatLabel(cat),
+  var entry={at:new Date().toISOString(),game:'스카이 레일 핀볼 Pi (Sky Rail Pinball Pi)',version:'v1.0.0',lang:lang,category:cat,categoryLabel:fbCatLabel(cat),
     text:text,subject:t('fb.subjectFmt',{cat:fbCatLabel(cat),lang:lang}),delivery:'local-only',backend:'pending'};
   var log=[];
   try{var raw=localStorage.getItem(FB_STORAGE_KEY);if(raw){var prev=JSON.parse(raw);if(Array.isArray(prev))log=prev;}}catch(e){}
@@ -4075,10 +4280,22 @@ function renderStats(){
   var html='';
   for(var i=0;i<rows.length;i++){
     var s=rows[i][1];
-    html+='<tr'+(i===3?' class="tot"':'')+'><th>'+t(rows[i][0])+'</th><td>'+locStr(s.visits)+'</td><td>'+locStr(s.games)+'</td><td>'+fmtPlayTime(s.ms)+'</td><td>'+locStr(s.rewardedAds)+'</td><td>'+locStr(s.interstitialAds)+'</td><td>'+locStr(s.totalAds)+'</td></tr>';
+    html+='<tr'+(i===3?' class="tot"':'')+'><th>'+t(rows[i][0])+'</th><td>'+locStr(s.games)+'</td><td>'+fmtPlayTime(s.ms)+'</td><td>'+locStr(s.rewardedAds)+'</td><td>'+locStr(s.interstitialAds)+'</td><td>'+locStr(s.totalAds)+'</td><td>'+locStr(s.bestScore)+'</td></tr>';
   }
   statsBody.innerHTML=html;
   if(statsBestEl)statsBestEl.innerHTML=t('stats.best')+' '+t('stats.bestLevel',{n:locStr(sm.total.bestLevel)})+' · '+t('stats.bestScoreLabel')+' '+t('stats.points',{n:locStr(sm.total.bestScore)});
+}
+/* v1.0.0: 관리자 통계 팝업 — 관리자 아이디로 로그인했을 때만 열 수 있다 (2027-01-07 서버 연동 시 서버 측 2차 검증 필수) */
+function openAdminStats(){
+  if(!isAdminUser())return false;
+  renderStats();
+  var ov=adminStatsOverlayEl||$('adminStatsOverlay');
+  if(ov&&ov.classList.contains('hidden'))showOverlay(ov);
+  return true;
+}
+function closeAdminStats(){
+  var ov=adminStatsOverlayEl||$('adminStatsOverlay');
+  if(ov&&!ov.classList.contains('hidden'))hideOverlay(ov);
 }
 function setLang(l){lang=(l==='en')?'en':'ko';lsSet('cosmicPinball.lang',lang);renderLang();}
 
@@ -4095,7 +4312,7 @@ function renderLang(){
   for(i=0;i<els.length;i++)els[i].setAttribute('aria-label',t(els[i].getAttribute('data-i18n-aria')));
   els=document.querySelectorAll('[data-i18n-placeholder]');
   for(i=0;i<els.length;i++)els[i].setAttribute('placeholder',t(els[i].getAttribute('data-i18n-placeholder')));
-  syncLangSeg();syncAudioUI();syncHud();syncVipUI();syncCheckinUI();renderCheckin();renderPassModal();syncInviteUI();syncFbUI();syncReviveButtons();syncPerspUI();
+  syncLangSeg();syncAudioUI();syncHud();syncVipUI();syncCheckinUI();renderCheckin();renderPassModal();syncInviteUI();syncFbUI();syncReviveButtons();syncPerspUI();syncPiUI();
   els=document.querySelectorAll('.fb-apps-soon');
   for(i=0;i<els.length;i++)if(!els[i].hidden)els[i].textContent=t('fb.appsSoon');
   if(lastHintKey)elHint.textContent=t(lastHintKey,lastHintVars);
@@ -4156,14 +4373,17 @@ function gameOver(){
 function renderOverMessage(){
   if(!lastOverRanks)lastOverRanks=rankOf(loadScores(),score,Date.now());
   var rk=lastOverRanks;
-  var html=t('msg.score',{s:locStr(score)})+'<br>'+t('msg.best',{b:locStr(best),l:level});
+  /* v1.0.0: 최종 점수를 화면 한가운데 왕~ 크게(46~54px 금빛) → 바로 아래 NEW BEST! → 일간·주간·월간·연간 4기간 등수 */
+  var html='<div class="msg-score-label">'+t('msg.finalScore')+'</div>';
+  html+='<div class="msg-score-big" id="msgScoreBig">'+locStr(score)+'</div>';
+  if(lastOverNewBest)html+='<div class="msg-newbest">'+t('msg.newBest')+'</div>';
+  html+='<div class="msg-bestline">'+t('msg.best',{b:locStr(best),l:level})+'</div>';
   html+='<div class="msg-rank">';
   for(var p=0;p<RANK_PERIODS.length;p++){
     var kind=RANK_PERIODS[p][0],r=rk[kind];
     html+='<span class="rk">'+t(RANK_PERIODS[p][1])+'</span><span class="rv">'+t('rank.rankN',{n:r.rank})+'</span><span class="rb">'+t('rank.best',{s:locStr(r.best)})+'</span>';
   }
   html+='</div>';
-  if(lastOverNewBest)html+='<div class="msg-newbest">'+t('msg.newBest')+'</div>';
   html+='<div class="msg-note">'+t('rank.deviceNote')+'</div>';
   elMsgTitle.textContent=t('msg.over');
   elMsgText.innerHTML=html;
@@ -4185,6 +4405,14 @@ function _updateReviveButtons(){
   btnTicketRevive.classList.toggle('ticket-off',!has);
   btnTicketRevive.textContent=has?t('msg.ticketRevive',{n:tickets.count}):t('msg.noTicket');
   btnAgain.textContent=t('msg.again');
+  if(btnEndGameEl)btnEndGameEl.textContent=t('msg.endGame');
+}
+/* v1.0.0: 결과 화면 [게임 종료] — 창을 닫고 시작 화면으로 (계정 끊기 '로그아웃'과 구분) */
+function endGameToStart(){
+  resetGame();
+  showStartOverlay();
+  syncPiUI();
+  return true;
 }
 function revive(kind){
   if(state!=='over')return false;
@@ -4349,6 +4577,17 @@ if(fbTextEl){
   for(var i=0;i<chips.length;i++)chips[i].addEventListener('click',function(){fbSelectCat(this.getAttribute('data-cat'));});
 })();
 btnAgain.addEventListener('click',function(){if(performance.now()<overLockUntil)return;resetGame();});
+if(btnEndGameEl)btnEndGameEl.addEventListener('click',function(){if(performance.now()<overLockUntil)return;endGameToStart();});
+if(piLoginBtnEl)piLoginBtnEl.addEventListener('click',function(){
+  var nm=piState.username||piStoredUsername();
+  if(nm){toast(t('pi.loggedIn',{username:maskUsername(nm)}),2000);return;}
+  piAuthenticate();
+});
+if(piLogoutQuickBtnEl)piLogoutQuickBtnEl.addEventListener('click',function(){piLogout();});
+if(logoutBtnEl)logoutBtnEl.addEventListener('click',function(){piLogout();});
+if(adminStatsBtnEl)adminStatsBtnEl.addEventListener('click',function(){openAdminStats();beep(720,.05,'triangle',.04);});
+if(statsCloseBtnEl)statsCloseBtnEl.addEventListener('click',closeAdminStats);
+if(adminStatsOverlayEl)adminStatsOverlayEl.addEventListener('pointerdown',function(e){if(e.target===adminStatsOverlayEl)closeAdminStats();});
 btnAdRevive.addEventListener('click',function(){if(performance.now()<overLockUntil)return;runRewardedAd('revive',function(){revive('ad');});});
 btnVipRevive.addEventListener('click',function(){if(performance.now()<overLockUntil)return;revive('vip');});
 btnTicketRevive.addEventListener('click',function(){
@@ -4370,6 +4609,7 @@ if(startSettingsBtn)startSettingsBtn.addEventListener('click',function(){openSet
 if(startLangBtn)startLangBtn.addEventListener('click',function(){setLang(lang==='ko'?'en':'ko');beep(720,.05,'triangle',.04);});
 if(startInviteBtn)startInviteBtn.addEventListener('click',function(){openInvite();});
 if(startSeriesBtn)startSeriesBtn.addEventListener('click',function(){openSeries();beep(720,.05,'triangle',.04);});
+if(startCoinBtnEl)startCoinBtnEl.addEventListener('click',function(){openPass();beep(880,.05,'triangle',.04);});
 if($('recordCloseBtn'))$('recordCloseBtn').addEventListener('click',function(){hideOverlay(recordOverlayEl);});
 if($('helpCloseBtn'))$('helpCloseBtn').addEventListener('click',function(){hideOverlay(helpOverlayEl);});
 if($('seriesCloseBtn'))$('seriesCloseBtn').addEventListener('click',function(){hideOverlay(seriesOverlayEl);});
@@ -4413,7 +4653,7 @@ if(testHooksOn())window.__pinball={
   openInvite:openInvite,closeInvite:closeInvite,
   inviteState:function(){syncInviteUI();return {code:inviteCode(),link:inviteLink(),pioneerBtn:invitePioneerBtn.textContent.trim(),otherBtn:inviteOtherBtn.textContent.trim(),lastShare:window.__pinballLastShare||null};},
   invitePioneer:invitePioneerAction,inviteOther:inviteOtherAction,
-  setPiUsername:function(n){lsSet('cosmicPinball.piUsername',String(n||''));syncInviteUI();return inviteCode();},
+  setPiUsername:function(n){piState.username=String(n||'');lsSet(PI_STORAGE.username,piState.username);syncPiUI();syncInviteUI();return inviteCode();},
   openSettings:openSettings,closeSettings:closeSettings,setLang:setLang,get lang(){return lang;},
   get sfxOn(){return sfxOn;},get bgmOn(){return bgmOn;},
   setSfx:function(on){sfxOn=!!on;saveAudio();syncAudioUI();},setBgm:function(on){bgmOn=!!on;saveAudio();syncAudioUI();},
@@ -4445,6 +4685,20 @@ if(testHooksOn())window.__pinball={
   get anglePopOpen(){return anglePopOpen;},openAnglePop:openAnglePop,closeAnglePop:closeAnglePop,
   get startOpen(){return startOverlayOpen;},closeStart:closeStartOverlay,showStart:showStartOverlay,openRecord:openRecord,openHelp:openHelp,openSeries:openSeries,
   get piAppStoreUrl(){return PI_APP_STORE_URL;},piAppsSupport:piAppsSupport,
+  /* v1.0.0: 로그인 캡슐 · 관리자 통계 · 플리퍼 스냅/타격 확인용 */
+  admin:function(){return isAdminUser();},
+  openAdminStats:function(){var ok=openAdminStats();return {opened:ok,open:!!(adminStatsOverlayEl&&!adminStatsOverlayEl.classList.contains('hidden'))};},
+  closeAdminStats:closeAdminStats,
+  get adminStatsOpen(){return !!(adminStatsOverlayEl&&!adminStatsOverlayEl.classList.contains('hidden'));},
+  loginAs:function(n){piState.username=String(n||'');lsSet(PI_STORAGE.username,piState.username);syncPiUI();syncInviteUI();return {masked:maskUsername(piState.username),admin:isAdminUser()};},
+  logout:piLogout,
+  get pi(){return {status:piState.status,username:piState.username,masked:maskUsername(piState.username||piStoredUsername()),label:piLoginBtnEl?piLoginBtnEl.textContent:null,logged:(piChipEl&&piChipEl.classList.contains('logged'))};},
+  get flipperHits(){return flipperHits;},get lastFlipperHit(){return lastFlipperHit;},
+  get wallMeshCount(){return wallMeshes.length;},
+  get flipperGeom(){return flippers.map(function(f){return {px:f.px,py:f.py,len:f.len,rest:f.rest,ang:f.ang,tipX:f.px+Math.cos(f.ang)*f.len,tipY:f.py+Math.sin(f.ang)*f.len};});},
+  setScore:function(n){score=Number(n)||0;syncHud();return score;},
+  gameOverNow:function(){score=Math.max(1,score|0);state='over';ballsLeft=0;gameOver();return true;},
+  endGame:endGameToStart,
   snapshot:function(){refreshDaily();return {state:state,score:score,best:best,ballsLeft:ballsLeft,level:level,multi:multi,lang:lang,
     vipActive:vipActive(),vipTier:vip.tier,vipPreview:vip.preview,vipExpiresAt:vip.expiresAt,tickets:tickets.count,calAd:calAd.count,
     checkinDay:checkin.day,claimedToday:claimedToday(),streak:checkin.streak,adActive:adState.active,uiHold:uiHold,sfxOn:sfxOn,bgmOn:bgmOn,
@@ -4453,6 +4707,7 @@ if(testHooksOn())window.__pinball={
 
 /* ===== 초기화 ===== */
 (function init(){
+  piState.username=lsGet(PI_STORAGE.username)||'';
   var savedLang=lsGet('cosmicPinball.lang');
   if(savedLang==='ko'||savedLang==='en')lang=savedLang;
   else lang=(String(navigator.language||'ko').toLowerCase().indexOf('ko')===0)?'ko':'en';
@@ -4474,6 +4729,7 @@ if(testHooksOn())window.__pinball={
   renderLang();
   syncCheckinUI();renderCheckin();syncInviteUI();syncReviveButtons();
   initPiSdk();
+  syncPiUI();
   syncHold(); /* 시작 화면이 떠 있는 동안은 게임을 잠시 홀드 */
   last=performance.now();
   requestAnimationFrame(frame);
