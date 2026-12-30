@@ -405,10 +405,10 @@ body.start-mode .app>header,body.start-mode .app>.topbar,body.start-mode .app>.h
 .event-overlay{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:14px;
   background:radial-gradient(120% 82% at 50% 44%,rgba(10,14,40,.10) 0%,rgba(4,6,20,.56) 70%,rgba(2,3,10,.72) 100%)}
 .event-overlay.hidden{display:none}
-.evt-card{position:relative;width:min(94vw,376px,calc((100dvh - 28px)*0.7966));aspect-ratio:842/1057;container-type:inline-size;
+.evt-card{position:relative;width:min(61.1vw,244.4px,calc(65vw - 18.2px),calc((100dvh - 28px)*0.51779));aspect-ratio:842/1057;container-type:inline-size;
   font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif}
 .evt-frame{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none;
-  filter:drop-shadow(0 18px 28px rgba(24,14,4,.62))}
+  filter:drop-shadow(0 11.7px 18.2px rgba(24,14,4,.62))}
 .evt-layer{position:absolute;inset:0;pointer-events:none}
 .evt-layer>*{pointer-events:auto}
 .evt-pill{position:absolute;left:49.3%;top:14.95%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;height:5.35cqw;padding:0 3.4cqw;border-radius:999px;white-space:nowrap;
@@ -1541,15 +1541,15 @@ function frame(now){
       if(state==='play'){
         var bspd=Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy);
         if(bspd>260&&Math.random()<Math.min(0.80,bspd/1500)){
-          /* v1.0.0: 짧은 제트 불꽃 꼬리 뒤쪽에서만 작은 반짝 불씨가 짧게 튀어나간다 (산만함 0%) */
-          var emKind=Math.random();var kind=emKind<0.40?1:(emKind<0.70?2:0); /* 1=금빛 불씨 2=청백 불똥 0=주황 불티 */
-          var emLife=0.14+Math.random()*0.20;
-          var back=6+Math.random()*22;
+          /* 2026-12-30: 되살린 혜성 불꽃 꼬리(원본의 약 50%)를 따라 작은 반짝 불씨가 뒤로 흩날린다 */
+          var emKind=Math.random();var kind=emKind<0.42?1:(emKind<0.68?2:0); /* 1=금빛 불씨 2=청백 불똥 0=주황 불티 */
+          var emLife=(kind===1?0.26:0.22)+Math.random()*(kind===1?0.34:0.28);
           var bsx=ball.vx,bsy=ball.vy,bsp=Math.sqrt(bsx*bsx+bsy*bsy)||1;
-          embers.push({x:ball.x-bsx/bsp*back+(Math.random()-.5)*4,y:ball.y-bsy/bsp*back+(Math.random()-.5)*4,z:ball.z+(Math.random()-.5)*3,
-            vx:-bsx*0.05+(Math.random()-.5)*46,vy:-bsy*0.05+(Math.random()-.5)*46-18,
-            life:emLife,max:emLife,size:(kind===1?1.2:1.0)+Math.random()*1.3,kind:kind,rot:Math.random()*1.4,tw:Math.random()*6.283});
-          if(embers.length>70)embers.splice(0,embers.length-70);
+          var back=4+Math.random()*ball.r*2*COMET_SCALE*3.2; /* 꼬리 안쪽(0~3.2×지름) 위치에서 */
+          embers.push({x:ball.x-bsx/bsp*back+(Math.random()-.5)*5,y:ball.y-bsy/bsp*back+(Math.random()-.5)*5,z:ball.z+(Math.random()-.5)*4,
+            vx:-bsx*0.07+(Math.random()-.5)*62,vy:-bsy*0.07+(Math.random()-.5)*62-22,
+            life:emLife,max:emLife,size:(kind===1?1.4:1.2)+Math.random()*1.6,kind:kind,rot:Math.random()*1.4,tw:Math.random()*6.283});
+          if(embers.length>96)embers.splice(0,embers.length-96);
         }
       }
     }else if(trail.length){trail.shift();}
@@ -2762,7 +2762,7 @@ function getFlameTexture(){ /* v1.0.0: 부드러운 불꽃 스트리밍 텍스�
     for(var x=0;x<64;x++){
       var u=x/63,du=Math.abs(u-0.5)*2;
       var edge=Math.max(0,1-du);
-      var a=Math.pow(edge,1.45)*(0.16+0.84*Math.pow(vv,0.72));
+      var a=Math.pow(edge,1.02)*(0.30+0.70*Math.pow(vv,0.60));
       var o=(y*64+x)*4;
       d[o]=255;d[o+1]=255;d[o+2]=255;d[o+3]=Math.round(255*Math.max(0,Math.min(1,a)));
     }
@@ -2780,6 +2780,7 @@ function makeRibbon(maxPts,opacity){
   var idx=[];for(var i=0;i<maxPts-1;i++){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
   geo.setIndex(idx);
   var mat=new THREE.MeshBasicMaterial({map:getFlameTexture(),vertexColors:true,transparent:true,opacity:opacity,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  mat.toneMapped=false; /* 2026-12-30: 불꽃 색이 ACES 톤매핑에 백색으로 날아가지 않게 — 진한 주홍·진홍 그대로 */
   var mesh=new THREE.Mesh(geo,mat);mesh.frustumCulled=false;mesh.visible=false;table.add(mesh);
   return {mesh:mesh,geo:geo,pos:pos,col:col,uv:uv,cap:maxPts};
 }
@@ -3110,96 +3111,114 @@ function syncScene(){
 
 /* ---- 꼬리 리본 업데이트 ---- */
 var _tv=new THREE.Vector3(),_ta=new THREE.Vector3(),_tb=new THREE.Vector3(),_ts=new THREE.Vector3(),_tc=new THREE.Vector3();
-function fireColor(f,out){
-  var r,g,b;
-  if(f<0.30){var t=f/0.30;r=lerpNum(0x9c,0xff,t);g=lerpNum(0x05,0x2a,t);b=lerpNum(0x18,0x08,t);}
-  else if(f<0.60){var t2=(f-0.30)/0.30;r=lerpNum(0xff,0xff,t2);g=lerpNum(0x2a,0x7a,t2);b=lerpNum(0x08,0x10,t2);}
-  else if(f<0.85){var t3=(f-0.60)/0.25;r=lerpNum(0xff,0xff,t3);g=lerpNum(0x7a,0xa8,t3);b=lerpNum(0x10,0x28,t3);}
-  else{var t4=(f-0.85)/0.15;r=lerpNum(0xff,0xff,t4);g=lerpNum(0xa8,0xd0,t4);b=lerpNum(0x28,0x5a,t4);}
-  var k=0.25+0.75*Math.pow(f,1.1);
-  out.setRGB(r/255*k*0.86,g/255*k*0.86,b/255*k*0.86);
-}
-function ionColor(f,out){
-  var r,g,b;
-  if(f<0.5){var t=f/0.5;r=lerpNum(0x45,0x9a,t);g=lerpNum(0xce,0xf0,t);b=255;}
-  else{var t2=(f-0.5)/0.5;r=lerpNum(0x9a,0xe8,t2);g=lerpNum(0xf0,0xfb,t2);b=255;}
-  var k=0.3+0.7*f;
-  out.setRGB(r/255*k,g/255*k,b/255*k);
-}
-/* v1.0.0: 짧은 제트 불꽃 이중 꼬리 — 공 진행 방향 정반대 일직선(흔들림 0) · 부드러운 텍스처 스프라이트 리본
-   길이 = 구슬 지름 × 2.5~3.5배(속도 비례) · 안쪽 청백 플라즈마 스트림 + 바깥 붉은 주황 불꽃 · 작은 반짝 불씨(emberPts) */
-var _trailPts=[],_trailT=[],_jetDir=new THREE.Vector3(),_jetA=new THREE.Vector3();
-function jetFireColor(f,out){ /* f=0 공(머리) → 1 꼬리 끝 */
+function fireColor(f,out){ /* f=0 꼬리 끝 → 1 공(머리) — 진홍 → 주홍 → 주황 → 황금 (toneMapped=false 리본 · 선형 RGB) */
   var r,g,b,k;
-  if(f<0.18){var t=f/0.18;r=255;g=lerpNum(248,205,t);b=lerpNum(206,90,t);k=1.0-0.10*t;}
-  else if(f<0.50){var t2=(f-0.18)/0.32;r=255;g=lerpNum(205,86,t2);b=lerpNum(90,22,t2);k=lerpNum(0.90,0.74,t2);}
-  else{var t3=(f-0.50)/0.50;r=lerpNum(255,170,t3);g=lerpNum(86,24,t3);b=lerpNum(22,10,t3);k=lerpNum(0.74,0.0,t3);}
-  out.setRGB(r/255*k,g/255*k,b/255*k);
+  if(f<0.35){var t=f/0.35;r=lerpNum(0.35,0.80,t);g=lerpNum(0.008,0.045,t);b=lerpNum(0.004,0.008,t);}
+  else if(f<0.70){var t2=(f-0.35)/0.35;r=lerpNum(0.80,1.0,t2);g=lerpNum(0.045,0.20,t2);b=lerpNum(0.008,0.012,t2);}
+  else{var t3=(f-0.70)/0.30;r=1.0;g=lerpNum(0.20,0.58,t3);b=lerpNum(0.012,0.10,t3);}
+  k=0.42+0.58*Math.min(1,f/0.45);
+  if(f>0.70)k*=lerpNum(1.0,0.88,(f-0.70)/0.30);
+  out.setRGB(r*k,g*k,b*k);
 }
-function jetIonColor(f,out){ /* f=0 공(머리) → 1 플라즈마 끝 — 청백(시안) 스트림 */
+function ionColor(f,out){ /* f=0 코어 끝 → 1 공(머리) — 청백 플라즈마 코어 (머리 쪽만 밝게) */
   var r,g,b,k;
-  if(f<0.35){var t=f/0.35;r=lerpNum(120,70,t);g=lerpNum(220,195,t);b=255;k=lerpNum(1.0,0.90,t);}
-  else{var t2=(f-0.35)/0.65;r=lerpNum(70,40,t2);g=lerpNum(195,140,t2);b=255;k=lerpNum(0.90,0.0,t2);}
-  out.setRGB(r/255*k,g/255*k,b/255*k);
+  if(f<0.5){var t=f/0.5;r=lerpNum(0.02,0.06,t);g=lerpNum(0.14,0.32,t);b=lerpNum(0.70,1.0,t);k=0.30+0.22*t;}
+  else{var t2=(f-0.5)/0.5;r=lerpNum(0.06,0.52,t2);g=lerpNum(0.32,0.88,t2);b=1.0;k=0.52+0.46*t2;}
+  out.setRGB(r*k,g*k,b*k);
 }
+/* 2026-12-30: 혜성 불꽃 꼬리 복귀 — 원본(v0.5.1 쌍꼬리 혜성)의 경로 추적 리본을 원래 크기의 약 50%로
+   (길이 = 구슬 지름 × 4.5~6배 · 속도 비례 · 공의 실제 이동 경로를 그대로 따라가 옆으로 어긋남 0)
+   바깥 붉은 주황 불꽃(진홍→주황→황금) + 안쪽 청백 플라즈마 코어(공 뒤 50% 길이) · 부드러운 불꽃 텍스처 · 불씨(emberPts) */
+var _trailPts=[],_trailT=[];
 function updateTrail(tt){
   if(!fireRib||!ionRib)return;
   var n=trail.length;
   if(state==='over'||state==='ready'||n<2){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
-  var q1=trail[n-1],q0=trail[n-2];
-  var gdx=q1.x-q0.x,gdy=q1.y-q0.y,gdz=(q1.z-q0.z)*1.4;
-  var gdist=Math.sqrt(gdx*gdx+gdy*gdy+gdz*gdz);
   var spd=(state==='play')?Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy):0;
-  if(gdist<0.8&&spd<24){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
-  /* 진행 방향(월드) — 공쪽(q1) → 이전(q0). 꼬리는 정확히 그 반대 일직선 */
-  _jetDir.set(wx(q1.x)-wx(q0.x),(wy(q1.z)+0.33)-(wy(q0.z)+0.33),wz(q1.y)-wz(q0.y));
-  if(_jetDir.lengthSq()<1e-10){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
-  _jetDir.normalize();
-  var D=ball.r*2*COMET_SCALE;                 /* 구슬 지름 18.9px */
-  var ratio=spd>24?spd:(state==='ramp'?520:0);
-  var tSp=Math.max(0,Math.min(1,ratio/1000));
-  var flick=1+0.05*Math.sin(tt*52)+0.03*Math.sin(tt*31+1.3);
-  var ratioLen=Math.max(2.5,Math.min(3.5,(2.5+1.0*tSp)*flick)); /* 구슬 지름의 2.5~3.5배 (상한 고정) */
-  var jetLen=D*ratioLen*U;                    /* 월드 길이 */
-  var R=ball.r*COMET_SCALE*U;                 /* 0.4725 (105% 그대로) */
-  var N=14;
-  var headX=wx(ball.x),headY=wy(ball.z)+0.33,headZ=wz(ball.y);
-  var i;
-  for(i=0;i<N;i++){
-    var f=i/(N-1),dist=jetLen*f;
-    if(!_trailPts[i])_trailPts[i]=new THREE.Vector3();
-    _trailPts[i].set(headX-_jetDir.x*dist,headY-_jetDir.y*dist,headZ-_jetDir.z*dist);
+  var effSpd=spd>24?spd:(state==='ramp'?520:0);
+  if(effSpd<=0){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
+  /* 발사·리셋 같은 순간이동(>64px) 앞쪽 기록은 버린다 */
+  var k,i,start=0;
+  for(k=n-1;k>0;k--){
+    var jx=trail[k].x-trail[k-1].x,jy=trail[k].y-trail[k-1].y,jz=(trail[k].z-trail[k-1].z)*1.4;
+    if(jx*jx+jy*jy+jz*jz>64*64){start=k;break;}
   }
+  var m=n-start;
+  if(m<2){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
+  /* 최신(공) → 과거 순으로 뒤집어 경로 길이 누적 */
+  var rx=[],ry=[],rz=[],cum=[0],L=0;
+  for(i=0;i<m;i++){
+    var q=trail[start+m-1-i];
+    rx.push(q.x);ry.push(q.y);rz.push(q.z);
+    if(i>0){
+      var ddx=rx[i]-rx[i-1],ddy=ry[i]-ry[i-1],ddz=(rz[i]-rz[i-1])*1.4;
+      L+=Math.sqrt(ddx*ddx+ddy*ddy+ddz*ddz);cum.push(L);
+    }
+  }
+  var D=ball.r*2*COMET_SCALE;                    /* 구슬 지름 18.9px */
+  var tSp=Math.max(0,Math.min(1,(effSpd-260)/840));
+  var flick=1+0.035*Math.sin(tt*46)+0.02*Math.sin(tt*29+1.3);
+  var ratioLen=(4.5+1.5*tSp)*flick;              /* 원본 혜성의 약 50% — 구슬 지름의 4.5~6배 */
+  var Luse=Math.min(L,D*ratioLen);
+  if(Luse<4){fireRib.mesh.visible=false;ionRib.mesh.visible=false;return;}
+  var N=Math.min(22,Math.max(5,m*3+2));
+  if(N>fireRib.cap)N=fireRib.cap;
+  /* 균등 재샘플: i=0 꼬리 끝(과거) → i=N-1 공(현재) — 공이 실제로 지나온 경로 위에 그대로 얹는다 */
   for(i=0;i<N;i++){
+    var s=Luse*(1-i/(N-1)),seg=1;
+    while(seg<m-1&&cum[seg]<s)seg++;
+    var c0=cum[seg-1],c1=cum[seg]||(c0+1e-6),t0=(s-c0)/((c1-c0)||1);
+    if(t0<0)t0=0;else if(t0>1)t0=1;
+    if(!_trailPts[i])_trailPts[i]=new THREE.Vector3();
+    _trailPts[i].set(
+      wx(rx[seg-1]+(rx[seg]-rx[seg-1])*t0),
+      wy(rz[seg-1]+(rz[seg]-rz[seg-1])*t0)+0.33,
+      wz(ry[seg-1]+(ry[seg]-ry[seg-1])*t0));
+  }
+  /* 접선(경로 방향)과 카메라를 향한 폭 방향 — 흔들림 없이 진행 방향 정반대로 뻗는다 */
+  for(i=0;i<N;i++){
+    var pa=_trailPts[Math.max(0,i-1)],pb=_trailPts[Math.min(N-1,i+1)];
+    _ta.subVectors(pb,pa);
+    if(_ta.lengthSq()<1e-10)_ta.set(0,0,1);
+    _ta.normalize();
     _tc.subVectors(camLocal,_trailPts[i]).normalize();
-    _ts.crossVectors(_jetDir,_tc);
+    _ts.crossVectors(_ta,_tc);
     if(_ts.lengthSq()<1e-10)_ts.set(1,0,0);
     _ts.normalize();
     if(!_trailT[i])_trailT[i]=new THREE.Vector3();
     _trailT[i].copy(_ts);
   }
+  var R=ball.r*COMET_SCALE*U;                    /* 0.4725 (공 105% 그대로) */
   var fpos=fireRib.pos,fcol=fireRib.col,fuv=fireRib.uv;
   var ipos=ionRib.pos,icol=ionRib.col,iuv=ionRib.uv;
+  var ION_LEN=0.50;                              /* 안쪽 청백 플라즈마 코어는 공 바로 뒤부터 꼬리 쪽 50% 길이만 */
   for(i=0;i<N;i++){
-    var f=i/(N-1),P=_trailPts[i],S=_trailT[i],o=i*6,u=i*4,v=1-f; /* uv v: 꼬리끝 0 → 공 1 */
-    /* 바깥 붉은 주황 불꽃 — 공 쪽이 넓고 꼬리 끝으로 뾰족하게 */
-    var fw=R*0.96*Math.pow(1-f,0.92)+0.004;
+    var f=i/(N-1),P=_trailPts[i],S=_trailT[i],o=i*6,u=i*4;
+    /* --- 바깥 붉은 주황 불꽃: 진홍 → 주홍 → 황금 (공 쪽이 가장 넓고 밝다) --- */
+    var fw=R*(0.10+0.90*Math.pow(f,1.22));
     fpos[o]=P.x+S.x*fw;fpos[o+1]=P.y+S.y*fw;fpos[o+2]=P.z+S.z*fw;
     fpos[o+3]=P.x-S.x*fw;fpos[o+4]=P.y-S.y*fw;fpos[o+5]=P.z-S.z*fw;
-    jetFireColor(f,_a);
+    fireColor(f,_a);
     fcol[o]=_a.r;fcol[o+1]=_a.g;fcol[o+2]=_a.b;
     fcol[o+3]=_a.r;fcol[o+4]=_a.g;fcol[o+5]=_a.b;
-    fuv[u]=0;fuv[u+1]=v;fuv[u+2]=1;fuv[u+3]=v;
-    /* 안쪽 청백 플라즈마 스트림 — 바깥보다 짧고(0.80) 가늘게 */
-    var fi=Math.min(1,f/0.80);
-    _jetA.set(headX-_jetDir.x*jetLen*0.80*fi,headY-_jetDir.y*jetLen*0.80*fi,headZ-_jetDir.z*jetLen*0.80*fi);
-    var iw=R*0.58*Math.pow(1-fi,0.85)+0.003;
-    ipos[o]=_jetA.x+S.x*iw;ipos[o+1]=_jetA.y+S.y*iw+0.012;ipos[o+2]=_jetA.z+S.z*iw;
-    ipos[o+3]=_jetA.x-S.x*iw;ipos[o+4]=_jetA.y-S.y*iw+0.012;ipos[o+5]=_jetA.z-S.z*iw;
-    jetIonColor(fi,_b);
-    icol[o]=_b.r;icol[o+1]=_b.g;icol[o+2]=_b.b;
-    icol[o+3]=_b.r;icol[o+4]=_b.g;icol[o+5]=_b.b;
-    iuv[u]=0;iuv[u+1]=1-fi;iuv[u+2]=1;iuv[u+3]=1-fi;
+    fuv[u]=0;fuv[u+1]=f;fuv[u+2]=1;fuv[u+3]=f;
+    /* --- 안쪽 청백 플라즈마 코어: 공 바로 뒤(f=1 쪽)부터 꼬리 쪽으로 ION_LEN 길이만 · 더 가늘게 --- */
+    var fStart=1-ION_LEN;
+    if(f>=fStart){
+      var fi=(f-fStart)/ION_LEN,iw=R*(0.03+0.27*Math.pow(fi,1.20));
+      ipos[o]=P.x+S.x*iw;ipos[o+1]=P.y+S.y*iw+0.012;ipos[o+2]=P.z+S.z*iw;
+      ipos[o+3]=P.x-S.x*iw;ipos[o+4]=P.y-S.y*iw+0.012;ipos[o+5]=P.z-S.z*iw;
+      ionColor(fi,_b);
+      icol[o]=_b.r;icol[o+1]=_b.g;icol[o+2]=_b.b;
+      icol[o+3]=_b.r;icol[o+4]=_b.g;icol[o+5]=_b.b;
+      iuv[u]=0;iuv[u+1]=fi;iuv[u+2]=1;iuv[u+3]=fi;
+    }else{
+      var T0=_trailPts[0]; /* 코어 끝 이후는 꼬리 끝점에 겹쳐 안 보이게 */
+      ipos[o]=T0.x;ipos[o+1]=T0.y+0.012;ipos[o+2]=T0.z;
+      ipos[o+3]=T0.x;ipos[o+4]=T0.y+0.012;ipos[o+5]=T0.z;
+      icol[o]=icol[o+3]=icol[o+1]=icol[o+4]=icol[o+2]=icol[o+5]=0;
+      iuv[u]=0;iuv[u+1]=1;iuv[u+2]=1;iuv[u+3]=1;
+    }
   }
   fireRib.geo.attributes.position.needsUpdate=true;
   fireRib.geo.attributes.color.needsUpdate=true;
